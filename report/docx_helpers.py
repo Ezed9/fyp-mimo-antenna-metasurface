@@ -437,15 +437,15 @@ def msub(base: list, sub: list):
     return _wrap("sSub", _wrap("e", *base), _wrap("sub", *sub))
 
 
-def equation(doc: DocxDocument, nodes: list, number: int) -> Paragraph:
+def equation(doc: DocxDocument, nodes: list, number: int, size: float = BODY) -> Paragraph:
     """Centred equation with its number right-aligned, e.g. (1)."""
     p = doc.add_paragraph()
     pf = p.paragraph_format
     pf.tab_stops.add_tab_stop(Inches(TEXT_W / 2), WD_TAB_ALIGNMENT.CENTER)
     pf.tab_stops.add_tab_stop(Inches(TEXT_W), WD_TAB_ALIGNMENT.RIGHT)
-    style_run(p.add_run("\t"))
+    style_run(p.add_run("\t"), size)
     p._p.append(_wrap("oMath", *nodes))
-    style_run(p.add_run(f"\t({number})"))
+    style_run(p.add_run(f"\t({number})"), size)
     return p
 
 
@@ -483,7 +483,7 @@ def field(p: Paragraph, instr: str, cached: str = "", size: float = BODY, bold: 
 
 
 def seq_caption(doc: DocxDocument, kind: str, n: int, text: str, cite: Citer | None = None,
-                above: bool = False) -> Paragraph:
+                above: bool = False, size: float = 9.0) -> Paragraph:
     """'Fig. 3. ...' or 'Table 2. ...' with a SEQ field, so Word can rebuild the lists of figures and tables."""
     p = doc.add_paragraph()
     p.alignment = CENTER
@@ -491,10 +491,10 @@ def seq_caption(doc: DocxDocument, kind: str, n: int, text: str, cite: Citer | N
     pf.space_before = Pt(1)
     pf.space_after = Pt(2 if above else 2)
     pf.keep_with_next = above
-    style_run(p.add_run(f"{kind} "), 9.0, True)
-    field(p, f"SEQ {'Figure' if kind.startswith('Fig') else 'Table'} \\* ARABIC", str(n), 9.0, True)
-    style_run(p.add_run(". "), 9.0, True)
-    add_runs(p, cite.render(text) if cite else text, 9.0)
+    style_run(p.add_run(f"{kind} "), size, True)
+    field(p, f"SEQ {'Figure' if kind.startswith('Fig') else 'Table'} \\* ARABIC", str(n), size, True)
+    style_run(p.add_run(". "), size, True)
+    add_runs(p, cite.render(text) if cite else text, size)
     return p
 
 
@@ -529,7 +529,8 @@ def image(doc: DocxDocument, path: Path, width: float, crop: Crop | None = None)
 def two_images(doc: DocxDocument, path1: Path, path2: Path, width1: float = 2.85,
                width2: float | None = None, width: float | None = None,
                subcap1: str = "(a)", subcap2: str = "(b)",
-               crop1: Crop | None = None, crop2: Crop | None = None, gap: float = 0.12) -> None:
+               crop1: Crop | None = None, crop2: Crop | None = None, gap: float = 0.12,
+               sub_size: float = 8.5) -> None:
     """Two pictures side by side with their subcaptions, in a borderless 2 × 2 table.
 
     Each column is its picture's width plus `gap` and the cell padding is zero, so the row is centred and
@@ -573,7 +574,7 @@ def two_images(doc: DocxDocument, path1: Path, path2: Path, width1: float = 2.85
             p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.keep_with_next = True
         t.cell(0, j).paragraphs[0].add_run().add_picture(_picture(path, crop), width=Inches(w))
-        add_runs(t.cell(1, j).paragraphs[0], sub, 8.5)
+        add_runs(t.cell(1, j).paragraphs[0], sub, sub_size)
 
 
 def pending_box(doc: DocxDocument, title: str, detail: str, height: float = 1.6) -> None:
@@ -607,7 +608,8 @@ def pending_box(doc: DocxDocument, title: str, detail: str, height: float = 1.6)
         q.paragraph_format.keep_with_next = True
 
 
-def toc_field(doc: DocxDocument, instr: str, entries: list[tuple[int, str, int | None]]) -> None:
+def toc_field(doc: DocxDocument, instr: str, entries: list[tuple[int, str, int | str | None]],
+              size: float = BODY) -> None:
     """A TOC field spanning one paragraph per entry, with a cached result (level, text, page).
 
     The cached entries make the table correct as soon as the file opens; Word rebuilds it with Update Field.
@@ -631,9 +633,9 @@ def toc_field(doc: DocxDocument, instr: str, entries: list[tuple[int, str, int |
                     fc = OxmlElement("w:fldChar")
                     fc.set(qn("w:fldCharType"), kind)
                     r._r.append(fc)
-        add_runs(p, text, BODY)
+        add_runs(p, text, size)
         if page is not None:
-            style_run(p.add_run(f"\t{page}"))
+            style_run(p.add_run(f"\t{page}"), size)
         if k == len(entries) - 1:
             r = p.add_run()
             fc = OxmlElement("w:fldChar")

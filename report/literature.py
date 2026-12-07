@@ -450,8 +450,75 @@ SINGLE = [p for p in PAPERS if p.group == "single"]
 MIMO = [p for p in PAPERS if p.group == "mimo"]
 
 
+# References added for the end-semester report: the reference list of the paper 2 draft
+# (paper2/Paper2_Decagonal_MIMO_PatchMetasurface.pdf) and the team's own two papers.
+ENDSEM_REFS: dict[str, str] = {
+    "yin2021": "W. Yin, S. Chen, J. Chang, C. Li, and S. K. Khamas, “CPW fed compact UWB 4-element MIMO antenna with "
+               "high isolation,” *Sensors*, vol. 21, no. 8, Art. no. 2688, Apr. 2021, doi: 10.3390/s21082688.",
+    "wu2022": "A. Wu, M. Zhao, P. Zhang, and Z. Zhang, “A compact four-port MIMO antenna for UWB applications,” "
+              "*Sensors*, vol. 22, no. 15, Art. no. 5788, Aug. 2022, doi: 10.3390/s22155788.",
+    "zhang2022": "J. Zhang, C. Du, and R. Wang, “Design of a four-port flexible UWB-MIMO antenna with high isolation for "
+                 "wearable and IoT applications,” *Micromachines*, vol. 13, no. 12, Art. no. 2141, Dec. 2022, "
+                 "doi: 10.3390/mi13122141.",
+    "ahmad2022": "S. Ahmad, S. Khan, B. Manzoor, M. Soruri, M. Alibakhshikenari, M. Dalarsson, and F. Falcone, “A "
+                 "compact CPW-fed ultra-wideband multi-input-multi-output (MIMO) antenna for wireless communication "
+                 "networks,” *IEEE Access*, vol. 10, pp. 25278–25289, 2022, doi: 10.1109/ACCESS.2022.3155762.",
+    "gomez2019": "R. Gomez-Villanueva and H. Jardon-Aguilar, “Compact UWB uniplanar four-port MIMO antenna array with "
+                 "rejecting band,” *IEEE Antennas Wireless Propag. Lett.*, vol. 18, no. 12, pp. 2543–2547, Dec. 2019, "
+                 "doi: 10.1109/LAWP.2019.2942827.",
+    "din2023": "I. U. Din, M. Alibakhshikenari, B. S. Virdee, S. Ullah, S. Ullah, M. R. Akram, S. M. Ali, P. Livreri, "
+               "and E. Limiti, “High performance antenna system in MIMO configuration for 5G wireless communications "
+               "over sub-6 GHz spectrum,” *Radio Sci.*, vol. 58, no. 10, Art. no. e2023RS007726, Oct. 2023, "
+               "doi: 10.1029/2023RS007726.",
+    "mohanty2022": "A. Mohanty and S. Sahu, “4-port UWB MIMO antenna with bluetooth-LTE-WiMax band-rejection and "
+                   "vias-MCP loaded reflector with improved performance,” *AEU – Int. J. Electron. Commun.*, vol. 144, "
+                   "Art. no. 154065, Feb. 2022, doi: 10.1016/j.aeue.2021.154065.",
+    "alekya2026": "B. Alekya, N. A. Murugan, and B. T. P. Madhav, “Artificial magnetic conductor-integrated high-gain "
+                  "quad-port hexagonal antenna for conformal ultra-wideband applications,” *ETRI J.*, vol. 48, no. 4, "
+                  "pp. 604–619, Aug. 2026, doi: 10.4218/etrij.2025-0252.",
+    "nirmala2026": "M. Nirmala and N. Deepika Rani, “A spatially selective and electromagnetically tailored low-profile "
+                   "high-gain notched UWB MIMO antenna for 5G and ultra-wideband wireless systems,” *Franklin Open*, "
+                   "vol. 16, Art. no. 100687, Sep. 2026, doi: 10.1016/j.fraope.2026.100687.",
+    "kumar2026": "A. Kumar, K. Garg, and P. Sharma, “Performance enhancement of a slotted octagonal MIMO antenna using "
+                 "frequency selective surface for UWB applications,” *Phys. Scr.*, vol. 101, no. 43, Art. no. 435513, "
+                 "Oct. 2026, doi: 10.1088/1402-4896/aeb73c.",
+    "luukkonen2008": "O. Luukkonen, C. Simovski, G. Granet, G. Goussetis, D. Lioubtchenko, A. V. Räisänen, and "
+                     "S. A. Tretyakov, “Simple and accurate analytical model of planar grids and high-impedance surfaces "
+                     "comprising metal strips or patches,” *IEEE Trans. Antennas Propag.*, vol. 56, no. 6, "
+                     "pp. 1624–1632, Jun. 2008, doi: 10.1109/TAP.2008.923327.",
+    "blanch2003": "S. Blanch, J. Romeu, and I. Corbella, “Exact representation of antenna system diversity performance "
+                  "from input parameter description,” *Electron. Lett.*, vol. 39, no. 9, pp. 705–707, May 2003, "
+                  "doi: 10.1049/el:20030495.",
+    "kildal2004": "P.-S. Kildal and K. Rosengren, “Correlation and capacity of MIMO systems and mutual coupling, "
+                  "radiation efficiency, and diversity gain of their antennas: Simulations and measurements in a "
+                  "reverberation chamber,” *IEEE Commun. Mag.*, vol. 42, no. 12, pp. 104–112, Dec. 2004, "
+                  "doi: 10.1109/MCOM.2004.1367562.",
+    "shin2003": "H. Shin and J. H. Lee, “Capacity of multiple-antenna fading channels: Spatial fading correlation, "
+                "double scattering, and keyhole,” *IEEE Trans. Inf. Theory*, vol. 49, no. 10, pp. 2636–2647, "
+                "Oct. 2003, doi: 10.1109/TIT.2003.817439.",
+    "hallbjorner2005": "P. Hallbjörner, “The significance of radiation efficiencies when using S-parameters to "
+                       "calculate the received signal correlation from two antennas,” *IEEE Antennas Wireless Propag. "
+                       "Lett.*, vol. 4, pp. 97–99, 2005, doi: 10.1109/LAWP.2005.845913.",
+    "sharawi2017": "M. S. Sharawi, “Current misuses and future prospects for printed multiple-input, multiple-output "
+                   "antenna systems,” *IEEE Antennas Propag. Mag.*, vol. 59, no. 2, pp. 162–170, Apr. 2017, "
+                   "doi: 10.1109/MAP.2017.2658346.",
+    "vaughan1987": "R. G. Vaughan and J. B. Andersen, “Antenna diversity in mobile communications,” *IEEE Trans. Veh. "
+                   "Technol.*, vol. 36, no. 4, pp. 149–172, Nov. 1987, doi: 10.1109/T-VT.1987.24115.",
+    "openems": "T. Liebig, openEMS: a free and open electromagnetic field solver using the EC-FDTD method, version "
+               "0.0.37. [Online]. Available: https://github.com/thliebig/openEMS-Project",
+    "boro_paper1": "C. Boro, N. Baishya, A. Dam, Sanjana, S. Bhattacharya, and U. Chakraborty, “A compact tri-band "
+                   "CPW-fed octagonal monopole antenna loaded with a 4 × 4 square-patch metasurface,” accepted for "
+                   "publication.",
+    "boro_paper2": "C. Boro, N. Baishya, A. Dam, Sanjana, S. Bhattacharya, and U. Chakraborty, “A wideband two-port "
+                   "decagonal monopole MIMO antenna with a rectangular-patch metasurface: A simulation study,” "
+                   "manuscript in preparation, Dec. 2026.",
+}
+
+
 def ref_text(key: str) -> str:
-    return BY_KEY[key].ref if key in BY_KEY else FOUNDATIONAL[key]
+    if key in BY_KEY:
+        return BY_KEY[key].ref
+    return FOUNDATIONAL[key] if key in FOUNDATIONAL else ENDSEM_REFS[key]
 
 
 # ============================================================================= shared prose
