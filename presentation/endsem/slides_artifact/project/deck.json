@@ -1,0 +1,78 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T10:30:39Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Wideband MIMO Antenna with Metasurface – End-Sem Review",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "why",
+  "literature",
+  "flow",
+  "d1",
+  "geometry",
+  "sweeps",
+  "s11",
+  "d2",
+  "srr",
+  "midsem",
+  "gapstudy",
+  "d3",
+  "layout",
+  "ms11",
+  "ms21",
+  "ecc",
+  "patterns",
+  "gain",
+  "papers",
+  "conclusion",
+  "next",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Why we did this and how",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Phase I: the single antenna",
+   "start": "d1"
+  },
+  "s3": {
+   "description": "The split-ring metasurface and the air-gap problem",
+   "start": "d2"
+  },
+  "s4": {
+   "description": "Phase II: two-port MIMO with a patch metasurface",
+   "start": "d3"
+  },
+  "s5": {
+   "description": "What we have, and what comes next",
+   "start": "papers"
+  }
+ },
+ "faces": {
+  "instrument-serif": {
+   "family": "Instrument Serif",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+  }
+ },
+ "designSystems": []
+}

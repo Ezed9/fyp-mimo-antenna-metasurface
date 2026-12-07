@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wideband MIMO Antenna with Metasurface · End-sem review</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE work: an engineering review, read from the back of a classroom
+   IDEA the team's lab notebook: blueprint line-art on paper, parameters in mono, a frequency ruler on every page
+   PICTURE CST models and our own plots, 60-80% of each slide, framed as pasted-in cards
+   COLOUR paper #F3F1EA, ink #15171C, blueprint #2340D9 (with metasurface / lead), graphite #7A7F8C (without), signal orange #E4572E (limits, problems)
+   TYPE Instrument Serif display + Inter text + JetBrains Mono labels
+   LAYOUT 1920x1080 slides scaled to the window; headline top-left, picture fills the rest, ruler along the bottom */
+:root{--paper:#F3F1EA;--card:#FBFAF6;--ink:#15171C;--muted:#5E6472;--rule:#D9D5C9;--blue:#2340D9;--grey:#7A7F8C;--orange:#E4572E;--night:#0B1638;--nightink:#EEF0F7;--nightmuted:#9AA6C8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1b1d22;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+.slide{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--paper);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .45s ease;transform-origin:center center}
+.slide.on{opacity:1;pointer-events:auto}
+.slide .in{position:absolute;inset:0;padding:88px 112px 150px}
+.slide.on .rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .rise.d1{animation-delay:.08s}.slide.on .rise.d2{animation-delay:.16s}.slide.on .rise.d3{animation-delay:.24s}.slide.on .rise.d4{animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}.slide.on .rise{animation:none}}
+.dark{background:var(--night);color:var(--nightink)}
+
+/* background motif: faint radiation lobes */
+.motif{position:absolute;right:-220px;top:-160px;width:1100px;height:1100px;pointer-events:none;opacity:.07}
+.dark .motif{opacity:.16}
+.motif path,.motif circle{fill:none;stroke:var(--blue);stroke-width:2}
+.dark .motif path,.dark .motif circle{stroke:#8FA3FF}
+
+/* top meta line and page number */
+.meta{position:absolute;top:40px;left:112px;right:112px;display:flex;justify-content:space-between;font:500 22px/1 'JetBrains Mono',monospace;color:var(--muted)}
+.dark .meta{color:var(--nightmuted)}
+
+/* type */
+h1{font:400 124px/1.0 'Instrument Serif',serif;letter-spacing:-.02em}
+h2{font:400 84px/1.02 'Instrument Serif',serif;letter-spacing:-.015em;max-width:1500px}
+h2 i,h1 i{font-style:italic;color:var(--blue)}
+.dark h1 i,.dark h2 i{color:#9DB0FF}
+p,.lead{font-size:32px;line-height:1.35}
+.lead{color:var(--ink);max-width:1100px}
+.dark .lead{color:var(--nightink)}
+.small{font-size:26px;line-height:1.35;color:var(--muted)}
+.dark .small{color:var(--nightmuted)}
+.mono{font-family:'JetBrains Mono',monospace}
+.tag{display:inline-block;font:500 24px/1 'JetBrains Mono',monospace;color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--paper));border:1px solid color-mix(in srgb,var(--blue) 30%,var(--paper));border-radius:8px;padding:10px 14px;white-space:nowrap}
+.tag.o{color:#B23A17;background:color-mix(in srgb,var(--orange) 10%,var(--paper));border-color:color-mix(in srgb,var(--orange) 40%,var(--paper))}
+.tag.g{color:var(--muted);background:var(--card);border-color:var(--rule)}
+
+/* picture cards */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:18px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 18px 40px -24px rgba(21,23,28,.35);overflow:hidden;position:relative}
+.card img{display:block;width:100%;height:100%;object-fit:contain}
+.card.pad img{padding:18px}
+.cap{position:absolute;left:18px;bottom:14px;font:500 22px/1 'JetBrains Mono',monospace;color:var(--muted);background:rgba(251,250,246,.92);padding:6px 10px;border-radius:6px}
+
+/* layout helpers */
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:22px}
+.grow{flex:1;min-width:0}
+.fill{position:absolute;left:112px;right:112px;top:300px;bottom:150px}
+.stat{display:flex;flex-direction:column;gap:6px}
+.stat b{font:400 76px/1 'Instrument Serif',serif;letter-spacing:-.01em}
+.stat b em{font-style:normal;color:var(--blue)}
+.stat b s{text-decoration:none;color:var(--grey)}
+.stat span{font-size:26px;line-height:1.3;color:var(--muted)}
+.hr{height:1px;background:var(--rule)}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;margin-right:10px}
+
+/* frequency ruler */
+.ruler{position:absolute;left:112px;right:112px;bottom:46px;height:64px}
+.ruler svg{width:100%;height:100%;overflow:visible}
+.ruler .base{stroke:var(--ink);stroke-width:1.5}
+.ruler .tk{stroke:var(--ink);stroke-width:1.5}
+.ruler .tk.mn{stroke:var(--muted);stroke-width:1}
+.ruler text{font:500 20px 'JetBrains Mono',monospace;fill:var(--muted)}
+.ruler .band{fill:var(--blue);opacity:.9}
+.ruler .bandlab{fill:var(--blue);font-weight:500}
+.ruler .uwb{fill:none;stroke:var(--muted);stroke-dasharray:4 4}
+.dark .ruler .base,.dark .ruler .tk{stroke:var(--nightink)}
+.dark .ruler text{fill:var(--nightmuted)}
+.dark .ruler .band{fill:#8FA3FF}
+.dark .ruler .bandlab{fill:#B8C6FF}
+
+/* literature rows */
+.lit{display:grid;grid-template-columns:330px 1fr 150px;column-gap:28px;row-gap:16px;align-items:center}
+.lit .nm{font-size:26px;line-height:1.2}
+.lit .nm small{display:block;font-size:21px;color:var(--muted)}
+.lit .track{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/19))}
+.lit .bar{position:absolute;top:4px;bottom:4px;border-radius:4px;background:var(--grey)}
+.lit .bar.us{background:var(--blue)}
+.lit .gap{font:500 26px 'JetBrains Mono',monospace;text-align:right;white-space:nowrap}
+.lit .us-row{color:var(--blue);font-weight:600}
+.lit .axis{display:flex;justify-content:space-between;font:500 20px 'JetBrains Mono',monospace;color:var(--muted)}
+
+/* metro-line design flow */
+.flow{position:relative;height:520px}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;width:300px;font-size:27px;line-height:1.25}
+.st b{display:block;font:500 22px 'JetBrains Mono',monospace;color:var(--blue);margin-bottom:6px}
+.st.todo b{color:var(--orange)}
+
+/* leader-line callouts over an image */
+.call{position:absolute;font:500 25px/1.2 'JetBrains Mono',monospace;color:var(--ink);background:var(--paper);padding:6px 10px;border-radius:6px;border:1px solid var(--rule);white-space:nowrap}
+.lead-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lead-svg line{stroke:var(--ink);stroke-width:1.5}
+.lead-svg circle{fill:var(--orange)}
+
+/* lists of short findings */
+.finds{display:flex;flex-direction:column;gap:26px}
+.finds div{display:grid;grid-template-columns:54px 1fr;gap:16px;font-size:31px;line-height:1.3}
+.finds .k{font:500 24px/1.5 'JetBrains Mono',monospace;color:var(--blue)}
+.finds .k.o{color:var(--orange)}
+
+/* divider slides */
+.split .ruler{right:1000px}.split .meta{right:1000px}
+.divider .num{position:absolute;left:112px;top:230px;font:400 330px/0.85 'Instrument Serif',serif;color:#9DB0FF;letter-spacing:-.03em}
+.divider .ttl{position:absolute;left:112px;top:560px;font:400 112px/1 'Instrument Serif',serif;max-width:820px}
+.divider .sub{position:absolute;left:112px;top:820px;max-width:760px;font-size:30px;line-height:1.35;color:var(--nightmuted)}
+.divider .art{position:absolute;right:0;top:0;bottom:0;width:980px;background:#F7F6F1}
+.divider .art img{width:100%;height:100%;object-fit:cover}
+.divider .art.contain img{object-fit:contain;padding:60px}
+
+.big-n{margin-top:auto;align-self:flex-end;font:400 220px/.8 'Instrument Serif',serif;color:color-mix(in srgb,var(--blue) 22%,var(--card))}
+/* viewer chrome */
+#hud{position:fixed;right:16px;bottom:12px;font:500 13px 'JetBrains Mono',monospace;color:#9aa;z-index:5;user-select:none}
+#hud button{font:inherit;color:#cfd3dc;background:#2a2d34;border:1px solid #3a3e47;border-radius:6px;padding:6px 10px;margin-left:6px;cursor:pointer}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--blue);z-index:5;transition:width .3s}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:none;height:auto}
+  #stage{position:static;display:block}
+  .slide{position:relative;left:0;top:0;transform:none!important;opacity:1;break-after:page;page-break-after:always}
+  .slide .rise{animation:none!important}
+  #hud,#bar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide dark split" data-band="1.74-15" data-label="two-port MIMO, 1.74–15 GHz">
+  <div class="in">
+    <div style="position:absolute;right:0;top:0;bottom:0;width:860px;background:#F7F6F1" class="rise">
+      <img src="assets/p2_assembled.png" alt="CST model of the two-port antenna with the patch metasurface" style="width:100%;height:100%;object-fit:cover;object-position:28% 50%">
+    </div>
+    <div style="position:absolute;left:112px;top:150px;width:900px" class="rise d1">
+      <img src="../../figures/nits_logo.png" alt="NIT Silchar logo" style="width:120px;height:120px;background:#F3F1EA;border-radius:50%;padding:6px">
+      <h1 style="margin-top:40px;font-size:104px">Wideband MIMO antenna with <i>metasurface</i></h1>
+      <p class="lead" style="margin-top:28px;font-size:30px;color:var(--nightmuted)">B.Tech final-year project · end-semester review · 2026–27</p>
+    </div>
+    <div style="position:absolute;left:112px;top:720px;width:880px;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;font-size:26px;line-height:1.35" class="rise d2">
+      <div>Chanswarang Boro <span class="mono" style="color:var(--nightmuted)">2314143</span><br>Nishit Baishya <span class="mono" style="color:var(--nightmuted)">2314088</span><br>Anushka Dam <span class="mono" style="color:var(--nightmuted)">2314115</span><br>Sanjana <span class="mono" style="color:var(--nightmuted)">2314060</span></div>
+      <div>Dr. Ujjal Chakraborty<br><span style="color:var(--nightmuted)">Supervisor, Associate Professor</span><br>Mr. Sovan Bhattacharya<br><span style="color:var(--nightmuted)">Co-guide, PhD Scholar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 WHY -->
+<section class="slide" data-band="3.1-10.6" data-label="UWB 3.1–10.6 GHz">
+  <div class="in">
+    <h2 class="rise">A printed monopole radiates both ways. <i>A surface behind it</i> can change that.</h2>
+    <div class="fill row" style="top:340px">
+      <div class="card pad rise d1" style="width:620px"><img src="../../figures/concept_pattern.png" alt="Sketch: monopole alone radiates front and back; with a reflector the back lobe turns forward"><span class="cap">concept sketch</span></div>
+      <div class="col grow rise d2" style="justify-content:center;gap:44px;padding-left:30px">
+        <div class="stat"><b>Wideband</b><span>One antenna for the whole UWB range, 3.1–10.6 GHz and beyond.</span></div>
+        <div class="stat"><b>MIMO</b><span>Several antennas on one board carry more data with no extra power or spectrum, if they stay matched and weakly coupled.</span></div>
+        <div class="stat"><b>Metasurface</b><span>A board of small repeated metal cells. A plain metal plate must sit about λ/4 away; a metasurface is meant to work much closer.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 LITERATURE -->
+<section class="slide" data-band="3.1-10.6" data-label="most reported work sits inside UWB">
+  <div class="in">
+    <h2 class="rise">Most reported surfaces sit <i>9–20 mm</i> behind the antenna. We wanted a few millimetres.</h2>
+    <div class="fill rise d1" style="top:330px">
+      <div class="lit">
+        <div></div><div class="axis" style="position:relative;height:26px;display:block"><span style="position:absolute;left:0.00%;transform:translateX(-50%)">1</span><span style="position:absolute;left:21.05%;transform:translateX(-50%)">5</span><span style="position:absolute;left:47.37%;transform:translateX(-50%)">10</span><span style="position:absolute;left:73.68%;transform:translateX(-50%)">15</span><span style="position:absolute;right:0">20 GHz</span></div><div class="gap" style="font-size:20px;color:var(--muted)">spacing</div>
+        <div class="nm">Al-Gburi et al. 2022 <small>CPW ring monopole, 19 × 19 FSS</small></div><div class="track"><div class="bar" style="left:6.3%;width:51.6%"></div></div><div class="gap">10 mm*</div>
+        <div class="nm">Hussain et al. 2023 <small>CPW hexagon, 5 × 5 FSS</small></div><div class="track"><div class="bar" style="left:10.5%;width:78.9%"></div></div><div class="gap">9 mm</div>
+        <div class="nm">Hammache et al. 2024 <small>CPW hexagon, 7 × 7 FSS</small></div><div class="track"><div class="bar" style="left:11.1%;width:39.5%"></div></div><div class="gap">20 mm</div>
+        <div class="nm">Hasan et al. 2022 <small>4-port, 10 × 10 SRR, copper back</small></div><div class="track"><div class="bar" style="left:10.9%;width:24.6%"></div></div><div class="gap">12 mm</div>
+        <div class="nm us-row">This work, phase I <small>single antenna, 6 × 5 SRR</small></div><div class="track"><div class="bar us" style="left:6.1%;width:71.6%"></div></div><div class="gap us-row">2 mm</div>
+        <div class="nm us-row">This work, paper 2 <small>2-port, 11 × 10 patches</small></div><div class="track"><div class="bar us" style="left:3.9%;width:69.8%"></div></div><div class="gap us-row">3.4 mm</div>
+      </div>
+      <p class="small" style="margin-top:34px">Bars show the reported band. Hammache: UWB band, exact limits not confirmed. *Al-Gburi: whole structure 10 mm thick. This work, phase I: band of the antenna alone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 DESIGN FLOW -->
+<section class="slide" data-band="1.74-15" data-label="design path">
+  <div class="in">
+    <h2 class="rise">One parameter at a time, then a <i>different surface</i> when the first one failed</h2>
+    <div class="fill rise d1" style="top:380px">
+      <div class="flow" id="flow">
+        <svg viewBox="0 0 1696 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M20 120 H1080 L1180 220 V300 L1280 400 H1676" fill="none" stroke="#2340D9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1480 400 H1676" fill="none" stroke="#F3F1EA" stroke-width="6" stroke-dasharray="14 12"/>
+          <g fill="#FBFAF6" stroke="#2340D9" stroke-width="6">
+            <circle cx="40" cy="120" r="18"/><circle cx="300" cy="120" r="18"/><circle cx="560" cy="120" r="18"/><circle cx="820" cy="120" r="18"/><circle cx="1080" cy="120" r="18"/>
+            <circle cx="1180" cy="260" r="18"/><circle cx="1380" cy="400" r="18"/>
+          </g>
+          <circle cx="1640" cy="400" r="18" fill="#FBFAF6" stroke="#E4572E" stroke-width="6"/>
+        </svg>
+        <div class="st" style="left:0;top:160px;width:230px"><b>01</b>Initial antenna, R = 15, Lg = −20 mm</div>
+        <div class="st" style="left:260px;top:160px;width:230px"><b>02</b>Ground position sweep, Lg</div>
+        <div class="st" style="left:520px;top:160px;width:230px"><b>03</b>Patch size sweep, R</div>
+        <div class="st" style="left:780px;top:160px;width:240px"><b>04</b>SRR metasurface at 2 mm</div>
+        <div class="st" style="left:1040px;top:0;width:520px"><b>05</b>Air-gap study: 2 mm shorts the low band</div>
+        <div class="st" style="left:880px;top:236px;width:270px;text-align:right"><b>06</b>Two-port MIMO, patch surface at 3.4 mm</div>
+        <div class="st" style="left:1290px;top:440px;width:260px"><b>07</b>Paper 2 written</div>
+        <div class="st todo" style="left:1476px;top:258px;width:220px;text-align:right"><b>next</b>Fabricate and measure</div>
+      </div>
+      <p class="small">All steps simulated in CST Studio Suite 2019 (frequency-domain solver). The air-gap check also used openEMS.</p>
+    </div>
+  </div>
+</section>
+
+<!-- D1 -->
+<section class="slide dark divider split" data-band="2.16-15" data-label="single antenna: 2.16–15.73 GHz">
+  <div class="art contain"><img src="../../figures/cst_single_geometry.png" alt="CST model of the single antenna, front and back"></div>
+  <div class="num rise">01</div>
+  <div class="ttl rise d1">The single antenna</div>
+  <div class="sub rise d2">A CPW-fed decagon on FR-4, tuned in two sweeps.</div>
+</section>
+
+<!-- 5 GEOMETRY -->
+<section class="slide" data-band="2.16-15" data-label="target band">
+  <div class="in">
+    <h2 class="rise">A ten-sided patch fed by a <i>coplanar waveguide</i></h2>
+    <div class="fill row" style="top:280px">
+      <div class="card rise d1" style="width:820px;position:relative">
+        <img src="../../figures/cst_final_antenna.png" alt="Optimised single antenna, front view">
+        <svg class="lead-svg" viewBox="0 0 820 670" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="560" y1="150" x2="700" y2="90"/><circle cx="560" cy="150" r="6"/>
+          <line x1="420" y1="430" x2="640" y2="470"/><circle cx="420" cy="430" r="6"/>
+          <line x1="250" y1="560" x2="120" y2="620"/><circle cx="250" cy="560" r="6"/>
+        </svg>
+        <span class="call" style="right:24px;top:56px">R = 15 mm</span>
+        <span class="call" style="left:590px;top:450px">gap ≈ 0.73 mm</span>
+        <span class="call" style="left:20px;top:600px">Lg = −7 mm</span>
+      </div>
+      <div class="col grow rise d2" style="justify-content:center;gap:30px;padding-left:24px">
+        <div class="finds">
+          <div><span class="k">sub</span><span>FR-4, ε<sub>r</sub> 4.3, 50 × 50 × 1.6 mm</span></div>
+          <div><span class="k">feed</span><span>CPW: 3.0 mm strip, 0.5 mm slots, ground on the same face, so no vias</span></div>
+          <div><span class="k">patch</span><span>Regular decagon, centre fixed 8 mm along the feed axis</span></div>
+          <div><span class="k">why</span><span>A flat polygon has several close resonances that merge into one wide band</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PARAMETRIC -->
+<section class="slide" data-band="2.16-15" data-label="sweeps 0–18 GHz">
+  <div class="in">
+    <h2 class="rise">Move the ground first, then grow the patch</h2>
+    <div class="fill row" style="top:250px;gap:36px">
+      <div class="col grow rise d1">
+        <div class="card" style="height:470px"><img src="../../figures/cst_single_Lg_best.png" alt="S11 sweep of ground position Lg, best value highlighted"><span class="cap">Lg sweep, R = 15 mm</span></div>
+        <div class="row" style="gap:16px;align-items:baseline"><span class="tag">Lg −20 → −7 mm</span><span class="tag g">10 runs</span></div>
+        <p style="font-size:29px">Only <b>Lg = −7 mm</b> keeps S11 below −10 dB across the band. A closer ground couples better at low frequency.</p>
+      </div>
+      <div class="col grow rise d2">
+        <div class="card" style="height:470px"><img src="../../figures/cst_single_R_best.png" alt="S11 sweep of patch radius R, best value highlighted"><span class="cap">R sweep, Lg = −7 mm</span></div>
+        <div class="row" style="gap:16px;align-items:baseline"><span class="tag">R 4 → 15 mm</span><span class="tag g">13 runs</span></div>
+        <p style="font-size:29px">Smaller patches leave 3–12 GHz at −3 to −9 dB. Only <b>R = 15 mm</b> joins the resonances into one band.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 FINAL S11 -->
+<section class="slide" data-band="2.16-15" data-label="2.16–15.73 GHz below −10 dB">
+  <div class="in">
+    <h2 class="rise">The optimised antenna is matched over <i>13.6 GHz</i></h2>
+    <div class="fill row" style="top:250px">
+      <div class="card rise d1" style="width:1130px"><img src="plots/single_s11.png" alt="S11 of the optimised antenna, below −10 dB from 2.16 to 15.73 GHz"><span class="cap">CST, digitised</span></div>
+      <div class="col grow rise d2" style="justify-content:center;gap:40px">
+        <div class="stat"><b><em>2.16–15.73</em></b><span>GHz below −10 dB</span></div>
+        <div class="stat"><b>−32.65 dB</b><span>deepest dip, at 2.73 GHz</span></div>
+        <div class="stat"><b style="color:var(--orange)">−10.3 dB</b><span>thin margin at 6.45 GHz, and −10.5 dB at 12.2 GHz</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D2 -->
+<section class="slide dark divider split" data-band="2-4.3" data-label="where the trouble was">
+  <div class="art contain"><img src="../../figures/cst_metasurface_top.png" alt="CST model of the split-ring metasurface, top view"></div>
+  <div class="num rise">02</div>
+  <div class="ttl rise d1">Metasurface and air gap</div>
+  <div class="sub rise d2">What a split-ring surface did at 2 mm, and why we changed it.</div>
+</section>
+
+<!-- 8 SRR + PHASE -->
+<section class="slide" data-band="2-15" data-label="phase window checked 2–16 GHz">
+  <div class="in">
+    <h2 class="rise">A metal plate wants <i>λ/4</i>. The split rings were meant to beat that.</h2>
+    <div class="fill row" style="top:310px;gap:36px">
+      <div class="col rise d1" style="width:560px">
+        <div class="card" style="height:470px"><img src="../../figures/cst_metasurface_cell.png" alt="One double split-ring cell"><span class="cap">one cell</span></div>
+        <p style="font-size:28px">6 × 5 double split rings on FR-4, <b>full copper on the back</b></p>
+      </div>
+      <div class="col grow rise d2">
+        <div class="card pad" style="height:470px"><img src="../../figures/fig_gap_phase.png" alt="Required reflection phase at a 2 mm gap versus the 180 degree phase of a metal plate"></div>
+        <p style="font-size:28px">At 2 mm the reflection phase must stay near 0° to add to the forward wave. A metal plate gives 180°, outside the window over all of 2–16 GHz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 MID-SEM RESULT -->
+<section class="slide" data-band="1-6" data-label="directivity known only 1–6 GHz">
+  <div class="in">
+    <h2 class="rise">At mid-sem: peak directivity rose from <i>3.7 to 8.8 dBi</i></h2>
+    <div class="fill row" style="top:250px;gap:36px">
+      <div class="col rise d1" style="width:600px">
+        <div class="card pad" style="height:330px"><img src="../../figures/fig_stackup.png" alt="Side view: antenna, 2 mm air gap, metasurface, copper ground"><span class="cap">stack-up, 2 mm air</span></div>
+        <div class="finds" style="gap:18px;margin-top:10px">
+          <div><span class="k">+1.6</span><span style="font-size:28px">dB average directivity over 2–6 GHz</span></div>
+          <div><span class="k o">gaps</span><span style="font-size:28px">S11 lost at 3.0–3.4, 4.5–4.7, 5.1–5.6 GHz</span></div>
+          <div><span class="k o">1–6</span><span style="font-size:28px">GHz only; nothing known above 6 GHz</span></div>
+        </div>
+      </div>
+      <div class="card grow rise d2"><img src="plots/single_directivity.png" alt="Directivity with and without the metasurface, 1 to 6 GHz"><span class="cap">CST, φ = 0°, digitised</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 GAP STUDY -->
+<section class="slide" data-band="2-4.3" data-label="2.0–4.3 GHz lost at a 3.9 mm gap">
+  <div class="in">
+    <h2 class="rise">Then the gap study: the copper back <i>shorts the low band</i></h2>
+    <div class="fill row" style="top:330px;gap:36px">
+      <div class="card rise d1" style="width:1120px"><img src="plots/gap_sweep.png" alt="S11 of the single antenna for air gaps of 3.9 and 30 mm against the antenna alone"><span class="cap">openEMS, gap sweep</span></div>
+      <div class="col grow rise d2" style="justify-content:center">
+        <div class="finds">
+          <div><span class="k o">3.9</span><span>mm: unmatched from 2.0 to 4.3 GHz</span></div>
+          <div><span class="k">30</span><span>mm of air is the smallest gap that keeps the low band</span></div>
+          <div><span class="k o">=</span><span>At 30 mm the rings reflect like a <b>plain copper plate</b></span></div>
+        </div>
+        <p class="small" style="margin-top:20px">So the 2 mm SRR idea does not hold. We kept the antenna and changed the surface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D3 -->
+<section class="slide dark divider split" data-band="1.74-15" data-label="paper 2: 1.74–15 GHz">
+  <div class="art"><img src="assets/p2_assembled.png" alt="Assembled two-port antenna and metasurface in CST" style="object-position:30% 50%"></div>
+  <div class="num rise">03</div>
+  <div class="ttl rise d1">Two-port MIMO</div>
+  <div class="sub rise d2">Two decagons, a rectangular-patch metasurface, 3.4 mm of air. Paper 2.</div>
+</section>
+
+<!-- 11 MIMO LAYOUT -->
+<section class="slide" data-band="1.74-15" data-label="simulated 1–15 GHz">
+  <div class="in">
+    <h2 class="rise">Two decagons side by side, <i>11 × 10 patches</i> in front</h2>
+    <div class="fill" style="top:260px">
+      <div class="row" style="gap:32px;height:470px">
+        <div class="card grow rise d1"><img src="assets/p2_antenna_board.png" alt="Antenna board with two CPW-fed decagonal monopoles" style="object-fit:cover"><span class="cap">antenna board, 100 × 50 mm</span></div>
+        <div class="card grow rise d2"><img src="assets/p2_metasurface.png" alt="Metasurface board with 11 by 10 rectangular copper patches" style="object-fit:cover"><span class="cap">metasurface, no copper back</span></div>
+      </div>
+      <div class="row rise d3" style="gap:16px;flex-wrap:wrap;margin-top:34px">
+        <span class="tag">R = 13 mm</span><span class="tag">D = 50 mm</span><span class="tag">p = 1.1 mm</span><span class="tag">patch 8.1 × 4.1 mm</span><span class="tag">gaps 0.7 / 0.8 mm</span><span class="tag o">h = 3.4 mm air</span><span class="tag g">FR-4, 1.6 mm, ε<sub>r</sub> 4.3</span>
+      </div>
+      <p class="small rise d4" style="margin-top:22px">Parallel, same polarisation, shared ground, no decoupling structure. Feeds 0.29 λ apart at 1.75 GHz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 S11 -->
+<section class="slide" data-band="1.74-15" data-label="matched 1.74–15 GHz except 5.47–5.76">
+  <div class="in">
+    <h2 class="rise">Matched from <i>1.74 to 15 GHz</i>, with one 0.3 GHz slip</h2>
+    <div class="fill row" style="top:250px">
+      <div class="card rise d1" style="width:1130px"><img src="plots/p2_s11.png" alt="S11 of port 1 with and without the metasurface, 1 to 15 GHz"><span class="cap">CST .s2p, port 1</span></div>
+      <div class="col grow rise d2" style="justify-content:center;gap:38px">
+        <div class="stat"><b><s>1.80</s> → <em>1.74</em></b><span>GHz lower band edge (ports match the same way)</span></div>
+        <div class="stat"><b style="color:var(--orange)">5.47–5.76</b><span>GHz misses −10 dB by less than 0.5 dB</span></div>
+        <div class="stat"><b>15 GHz</b><span>is the end of the simulation, not of the band</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 S21 -->
+<section class="slide" data-band="4.5-15" data-label="isolation better above 4.5 GHz">
+  <div class="in">
+    <h2 class="rise">Isolation improves above <i>4.5 GHz</i>, not below</h2>
+    <div class="fill row" style="top:250px">
+      <div class="card rise d1" style="width:1130px"><img src="plots/p2_s21.png" alt="S21 with and without the metasurface"><span class="cap">CST .s2p</span></div>
+      <div class="col grow rise d2" style="justify-content:center;gap:34px">
+        <div class="stat"><b><s>13.3</s> → <em>16.3 dB</em></b><span>minimum isolation above 4.5 GHz</span></div>
+        <div class="stat"><b><s>4%</s> → <em>57%</em></b><span>of the matched band with ≥ 20 dB isolation</span></div>
+        <div class="stat"><b style="color:var(--orange)">−7.7 → −6.7</b><span>dB worst coupling at the low end; 3.1–4.5 GHz not improved</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 DIVERSITY -->
+<section class="slide" data-band="1.74-15" data-label="ECC over the matched range">
+  <div class="in">
+    <h2 class="rise">Diversity was already good, and <i>stays good</i></h2>
+    <div class="fill row" style="top:250px">
+      <div class="card rise d1" style="width:1130px"><img src="plots/p2_ecc.png" alt="Envelope correlation coefficient on a log scale, well below the 0.5 limit"><span class="cap">computed from the .s2p files</span></div>
+      <div class="col grow rise d2" style="justify-content:center;gap:34px">
+        <div class="stat"><b><em>≤ 0.040</em></b><span>ECC with, 0.037 without. Limit 0.5</span></div>
+        <div class="stat"><b>≥ 9.8 dB</b><span>diversity gain, 10√(1 − ECC)</span></div>
+        <div class="stat"><b>≤ 1.11</b><span>bit/s/Hz channel capacity loss (0.93 without)</span></div>
+        <p class="small">From S-parameters, so a lossless antenna is assumed. The far-field ECC is still to do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 PATTERNS -->
+<section class="slide" data-band="8-8.05" data-label="8 GHz, φ = 90° plane">
+  <div class="in">
+    <h2 class="rise">At 8 GHz the main lobe gets <i>stronger and narrower</i></h2>
+    <div class="fill" style="top:250px">
+      <div class="row" style="gap:32px;height:520px">
+        <div class="card grow rise d1"><img src="assets/p2_pattern_without.png" alt="Directivity pattern at 8 GHz without metasurface"><span class="cap">without</span></div>
+        <div class="card grow rise d1"><img src="assets/p2_pattern_with.png" alt="Directivity pattern at 8 GHz with metasurface"><span class="cap">with</span></div>
+        <div class="col rise d2" style="width:560px;justify-content:center;gap:28px">
+          <div class="stat"><b><s>2.77</s> → <em>4.19 dBi</em></b><span>largest lobe, port 1 (2.88 → 4.28 port 2)</span></div>
+          <div class="stat"><b><s>57°</s> → <em>43°</em></b><span>half-power beamwidth; lobe moves from θ = 52° to 39°</span></div>
+          <div class="stat"><b style="color:var(--orange)">−2.5 to −3 dB</b><span>along θ = 0°. It does not act as a reflector here.</span></div>
+        </div>
+      </div>
+      <p class="small rise d3" style="margin-top:22px">CST, port 1 excited, φ = 90° plane, one frequency. Radial scales of the two plots differ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 GAIN -->
+<section class="slide" data-band="3.1-15" data-label="averages over 3.1–15 GHz">
+  <div class="in">
+    <h2 class="rise" style="max-width:1696px">Realised gain is higher at <i>88%</i> of frequencies above 3.1 GHz</h2>
+    <div class="fill row" style="top:250px;gap:36px">
+      <div class="card rise d1" style="width:760px"><img src="assets/p2_realised_gain.png" alt="Largest realised gain against frequency, without (top) and with (bottom) the metasurface"><span class="cap">top: without · bottom: with</span></div>
+      <div class="col grow rise d2" style="justify-content:center;gap:34px">
+        <div class="stat"><b><s>4.7</s> → <em>5.8 dBi</em></b><span>average largest realised gain, 3.1–15 GHz</span></div>
+        <div class="stat"><b><s>5.7</s> → <em>7.5 dBi</em></b><span>peak, at 9.8 and 12.3 GHz</span></div>
+        <div class="stat"><b><s>4.4</s> → <em>6.8 dBi</em></b><span>at 8 GHz</span></div>
+        <p class="small">Largest value over all directions, port 1. Lower only in narrow regions, by at most 0.8 dB near 9 GHz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 PUBLICATIONS -->
+<section class="slide" data-band="1.74-15" data-label="">
+  <div class="in">
+    <h2 class="rise">Two papers from the project</h2>
+    <div class="fill row" style="top:300px;gap:40px">
+      <div class="card grow rise d1" style="padding:48px 52px;display:flex;flex-direction:column;gap:26px">
+        <span class="tag" style="align-self:flex-start">Paper 1 · accepted for publication</span>
+        <p style="font:400 52px/1.1 'Instrument Serif',serif">A compact tri-band CPW-fed octagonal monopole antenna loaded with a 4 × 4 square-patch metasurface</p>
+        <p class="small">C. Boro, N. Baishya, A. Dam, Sanjana, S. Bhattacharya, U. Chakraborty</p>
+      </div>
+      <div class="card grow rise d2" style="padding:48px 52px;display:flex;flex-direction:column;gap:26px">
+        <span class="tag g" style="align-self:flex-start">Paper 2 · draft, simulation study</span>
+        <p style="font:400 52px/1.1 'Instrument Serif',serif">A wideband two-port decagonal monopole MIMO antenna with a rectangular-patch metasurface</p>
+        <p class="small">Same authors. Results on slides 15–19.</p>
+      </div>
+      <div class="card rise d3" style="width:420px"><img src="assets/p2_page1.png" alt="First page of the paper 2 draft" style="object-fit:cover;object-position:top"><span class="cap">paper 2, page 1</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 CONCLUSION -->
+<section class="slide" data-band="1.74-15" data-label="final design, 1.74–15 GHz">
+  <div class="in">
+    <h2 class="rise">What we can say now</h2>
+    <div class="fill row" style="top:270px;gap:48px">
+      <div class="finds grow rise d1">
+        <div><span class="k">01</span><span>A CPW-fed decagon on FR-4 covers <b>2.16–15.73 GHz</b> after two sweeps.</span></div>
+        <div><span class="k o">02</span><span>A copper-backed SRR surface at 2–4 mm <b>breaks the low band</b>; it needs ~30 mm, where it acts like a plate.</span></div>
+        <div><span class="k">03</span><span>The two-port antenna with a patch surface at 3.4 mm is matched <b>1.74–15 GHz</b> except 5.47–5.76 GHz.</span></div>
+        <div><span class="k">04</span><span>Isolation and realised gain improve above 4.5 GHz; the low end and the broadside direction do not.</span></div>
+        <div><span class="k">05</span><span>ECC ≤ 0.040 with or without the surface.</span></div>
+      </div>
+      <div class="card rise d2" style="width:520px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:18px;background:color-mix(in srgb,var(--orange) 8%,var(--card))">
+        <span class="mono" style="font-size:24px;color:#B23A17">limitation</span>
+        <p style="font-size:30px">Everything here is <b>simulated</b> in CST Studio Suite 2019. Nothing has been fabricated or measured yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 FUTURE -->
+<section class="slide" data-band="3.1-4.5" data-label="the weak spot: 3.1–4.5 GHz isolation">
+  <div class="in">
+    <h2 class="rise">Next</h2>
+    <div class="fill row" style="top:250px;gap:32px">
+      <div class="card grow rise d1" style="padding:40px;display:flex;flex-direction:column;gap:20px"><span class="tag o" style="align-self:flex-start">build</span><p style="font:400 50px/1.1 'Instrument Serif',serif">Fabricate both boards on FR-4</p><p class="small">Measure S-parameters on a VNA and patterns in an anechoic chamber; compare with CST.</p><span class="big-n">1</span></div>
+      <div class="card grow rise d2" style="padding:40px;display:flex;flex-direction:column;gap:20px"><span class="tag" style="align-self:flex-start">fix</span><p style="font:400 50px/1.1 'Instrument Serif',serif">Close the 5.47–5.76 GHz slip</p><p class="small">Tune patch size, gaps and the air gap; it misses −10 dB by under 0.5 dB.</p><span class="big-n">2</span></div>
+      <div class="card grow rise d3" style="padding:40px;display:flex;flex-direction:column;gap:20px"><span class="tag" style="align-self:flex-start">fix</span><p style="font:400 50px/1.1 'Instrument Serif',serif">Low-band isolation</p><p class="small">Try orthogonal elements or a decoupling slot for 1.7–4.5 GHz; compute far-field ECC and efficiency.</p><span class="big-n">3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 THANK YOU -->
+<section class="slide dark split" data-band="1.74-15" data-label="questions welcome">
+  <div class="in">
+    <div style="position:absolute;right:0;top:0;bottom:0;width:860px;background:#F7F6F1"><img src="assets/p2_metasurface.png" alt="The rectangular-patch metasurface" style="width:100%;height:100%;object-fit:cover"></div>
+    <h1 class="rise" style="position:absolute;left:112px;top:300px;font-size:200px">Thank <i>you</i></h1>
+    <p class="lead rise d1" style="position:absolute;left:112px;top:560px;width:820px;color:var(--nightmuted)">Questions welcome. Data, plots and CST figures are in the project repository.</p>
+  </div>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="hud"><span id="pos">1 / 20</span><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div>
+
+<script>
+{
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length;
+const FMIN=1,FMAX=15;
+const NS='http://www.w3.org/2000/svg';
+
+/* background lobes: a few nested radiation-pattern outlines */
+function motif(){
+  const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-550 -550 1100 1100');s.setAttribute('class','motif');s.setAttribute('aria-hidden','true');
+  let g='';
+  for(let k=1;k<=6;k++){
+    const a=80*k;let d='';
+    for(let i=0;i<=360;i+=3){const t=i*Math.PI/180;const r=a*(0.55+0.45*Math.cos(t))**1.6+a*0.18;const x=r*Math.sin(t),y=-r*Math.cos(t);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+    g+=`<path d="${d}Z"/>`;
+  }
+  for(let k=1;k<=5;k++)g+=`<circle r="${100*k}" stroke-dasharray="3 9"/>`;
+  s.innerHTML=g;return s;
+}
+
+/* frequency ruler 1-15 GHz with the slide's band */
+function ruler(sl){
+  const W=sl.classList.contains('split')?808:1696,H=64,x=f=>(Math.min(Math.max(f,FMIN),FMAX)-FMIN)/(FMAX-FMIN)*W;
+  const [a,b]=(sl.dataset.band||'').split('-').map(Number);
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="frequency ruler">`;
+  s+=`<rect class="uwb" x="${x(3.1)}" y="14" width="${x(10.6)-x(3.1)}" height="14" rx="3"/>`;
+  if(!isNaN(a)){const w=Math.max(x(b)-x(a),6);s+=`<rect class="band" x="${x(a)}" y="14" width="${w}" height="14" rx="3"/>`}
+  s+=`<line class="base" x1="0" y1="34" x2="${W}" y2="34"/>`;
+  for(let f=FMIN;f<=FMAX;f+=0.5){const maj=Number.isInteger(f);s+=`<line class="tk ${maj?'':'mn'}" x1="${x(f)}" y1="34" x2="${x(f)}" y2="${maj?46:40}"/>`;if(maj)s+=`<text x="${x(f)}" y="66" text-anchor="middle">${f}</text>`}
+  s+=`<text x="${W}" y="10" text-anchor="end" class="bandlab">${sl.dataset.label||''}</text>`;
+  s+=`<text x="0" y="10">GHz</text></svg>`;
+  const d=document.createElement('div');d.className='ruler';d.innerHTML=s;return d;
+}
+
+slides.forEach((sl,i)=>{
+  if(!sl.classList.contains('divider'))sl.prepend(motif());
+  const m=document.createElement('div');m.className='meta';
+  m.innerHTML=`<span>Wideband MIMO antenna with metasurface · NIT Silchar</span><span>${String(i+1).padStart(2,'0')} / ${N}</span>`;
+  sl.append(m);sl.append(ruler(sl));
+});
+
+let cur=0;
+function fit(){
+  const k=Math.min(innerWidth/1920,innerHeight/1080);
+  slides.forEach(s=>s.style.transform=`translate(-50%,-50%) scale(${k})`);
+}
+function go(n){
+  cur=Math.max(0,Math.min(N-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  document.getElementById('pos').textContent=`${cur+1} / ${N}`;
+  document.getElementById('bar').style.width=`${(cur+1)/N*100}%`;
+  history.replaceState(null,'',`#${cur+1}`);
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+  else if(e.key==='f')document.documentElement.requestFullscreen?.();
+});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(cur+(d<0?1:-1));tx=null});
+addEventListener('resize',fit);
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+window.deck={go,N};
+}
+</script>
+</body>
+</html>
