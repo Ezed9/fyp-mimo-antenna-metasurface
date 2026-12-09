@@ -49,19 +49,32 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
 .cover figure { height: 500px; }
 .cover p { font-size: 31px; margin-top: 32px; }
 .cover .team { font-size: 43px; line-height: 1.45; }
-.flow, .papers { display: grid; gap: 45px; align-items: stretch; margin-top: 83px; }
-.flow { grid-template-columns: repeat(3, 1fr); }
-.papers { grid-template-columns: repeat(2, 1fr); }
-.flow > div, article { position: relative; min-height: 420px; border-top: 3px solid var(--ink); padding: 48px 36px;
+.papers { display: grid; gap: 45px; align-items: stretch; margin-top: 83px; grid-template-columns: repeat(2, 1fr); }
+.papers article { position: relative; min-height: 420px; border-top: 3px solid var(--ink); padding: 48px 36px;
   background: #eeece4; }
-.flow > div + div::before { content: "→"; position: absolute; left: -41px; top: 47%; font-size: 37px; }
-.flow span, article small { font: 28px var(--mono); }
-.flow strong, article strong { display: block; margin-top: 39px; font-size: 61px; line-height: 1.1; letter-spacing: -.045em; }
-article span { display: block; margin-top: 32px; font-size: 33px; }
-.closing h2 { text-align: center; font-size: 132px; margin-top: 110px; }
-.end { text-align: center; }
-.end img { width: 208px; height: 208px; margin: 53px auto 26px; }
-.end p { font-size: 43px; }
+.papers article small { font: 28px var(--mono); }
+.papers article strong { display: block; margin-top: 39px; font-size: 61px; line-height: 1.1; letter-spacing: -.045em; }
+.papers article span { display: block; margin-top: 32px; font-size: 33px; }
+.result { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 52px; align-items: center; height: 655px; }
+.result figure { height: 625px; }
+.result .pair { gap: 20px; }
+.result .pair figure { height: 535px; }
+.result .pair figcaption { font: 24px var(--mono); }
+.callout { border-left: 3px solid var(--ink); padding-left: 29px; }
+.callout strong { display: block; font-size: 65px; letter-spacing: -.04em; line-height: 1.05; }
+.callout p { margin-top: 24px; font-size: 30px; line-height: 1.32; }
+.callout .detail { border-top: 1px solid var(--rule); padding-top: 23px; font-size: 26px; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 25px; }
+.tile { grid-column: span 2; border-top: 3px solid var(--ink); background: #eeece4;
+  padding: 28px 30px; min-height: 228px; }
+.tile p { font-size: 29px; line-height: 1.25; margin-top: 13px; }
+.tile strong { display: block; font-size: 38px; letter-spacing: -.025em; line-height: 1.12; }
+.tile .icon { display: block; font-size: 30px; line-height: 1; margin-bottom: 15px; }
+.tile-grid-five .tile:nth-child(n+4) { grid-column: span 3; }
+.metrics .tile { display: flex; flex-direction: column; justify-content: center; min-height: 225px; }
+.metrics .tile strong { font-size: 65px; }
+.slide-note { margin-top: 31px; font-size: 27px; }
 @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
@@ -82,7 +95,7 @@ article span { display: block; margin-top: 32px; font-size: 33px; }
       <div class="cover">
       <div><p class="team">Chanswarang Boro · Nishit Baishya<br>Anushka Dam · Sanjana</p>
       <p>Dr. Ujjal Chakraborty · Mr. Sovan Bhattacharya</p></div>
-      <figure><img src="assets/img/assembly.png" alt="Assembled two-port antenna in CST"></figure>
+      <figure><img src="assets/img/assembly.png" alt="Assembled two-port antenna in CST"><figcaption>CST simulation study</figcaption></figure>
     </div>
 
       <div class="notes">
@@ -97,35 +110,19 @@ article span { display: block; margin-top: 32px; font-size: 33px; }
       <h2>Wide matching, weaker coupling</h2>
       <div class="split">
       <figure><img src="assets/img/ports.png" alt="Two parallel decagonal monopoles on a shared board"></figure>
-      <div class="statements"><p>Cover the UWB band.<small>3.1–10.6 GHz</small></p>
-      <p>Test where a metasurface helps.<small>Radiation · match · isolation</small></p></div>
+      <div class="statements"><p>Tune a UWB monopole.<small>Target band 3.1–10.6 GHz</small></p>
+      <p>Test two metasurfaces.<small>Split rings for one port · patch array for two ports</small></p></div>
     </div>
       <div class="ruler" data-band="3.1:10.6"></div>
       <div class="notes">
-        We wanted to keep a wide input match as we moved from one antenna to two.
+        We tuned the ground edge and patch radius first. Then we compared the bare monopole with a copper-backed split-ring board.
         On the shared board, power from one feed can reach the other.
-        We used CST to check how a nearby patterned board changed that behavior across frequency.
+        For two ports, we switched to an unbacked rectangular-patch board and checked its effect in CST.
       </div>
     </section>
 
     <section class="slide">
-      <header><span>DESIGN FLOW</span><span>03</span></header>
-      <h2>From one feed to two</h2>
-      <div class="flow">
-      <div><span>BARE DECAGON</span><strong>Tune the<br>input match</strong></div>
-      <div><span>SPLIT RINGS</span><strong>Compare<br>directivity</strong></div>
-      <div><span>PATCH BOARD</span><strong>Compare<br>two-port behavior</strong></div>
-    </div>
-      <div class="ruler" data-band="3.1:10.6"></div>
-      <div class="notes">
-        We first adjusted the ground position and the patch radius.
-        Once we had a continuous match, we compared the bare antenna with a copper-backed split-ring board.
-        We then ran a separate two-port comparison using an unbacked rectangular-patch board.
-      </div>
-    </section>
-
-    <section class="slide">
-      <header><span>SINGLE ANTENNA</span><span>04</span></header>
+      <header><span>SINGLE ANTENNA</span><span>03</span></header>
       <h2>The tuned decagon</h2>
       <div class="split">
       <figure><img src="assets/img/decagon.png" alt="Front view of the CPW-fed decagonal patch and its ground planes"></figure>
@@ -142,46 +139,48 @@ article span { display: block; margin-top: 32px; font-size: 33px; }
     </section>
 
     <section class="slide">
-      <header><span>SINGLE ANTENNA / S₁₁</span><span>05</span></header>
+      <header><span>SINGLE ANTENNA / S₁₁</span><span>04</span></header>
       <h2>One continuous matched band</h2>
-      <figure><img src="assets/plots/single_s11.png" alt="Bare antenna reflection from the CST sweep"></figure><p class="foot"><strong>2.16–15.73 GHz</strong> below −10 dB</p>
+      <div class="result"><figure><img src="assets/plots/single_s11.png" alt="Submitted CST plot of the bare antenna reflection coefficient"></figure>
+        <div class="callout"><strong>2.16–15.73 GHz</strong><p>Bare monopole matched at −10 dB or better.</p><p class="detail">151.7% fractional bandwidth. Deepest dip is −32.65 dB at 2.73 GHz.</p></div>
+      </div>
       <div class="ruler" data-band="2.16:15.73"></div>
       <div class="notes">
-        We checked the band edges on the final CST run.
-        The match stayed below minus ten decibels from 2.16 to 15.73 gigahertz.
-        That covers the full UWB range we set out to reach.
+        The tuning joined several separate dips into one matched band.
+        The bare monopole covers the full UWB target. The plot is from our submitted mid-semester report.
       </div>
     </section>
 
     <section class="slide">
-      <header><span>SINGLE ANTENNA / METASURFACE</span><span>06</span></header>
+      <header><span>SINGLE ANTENNA / METASURFACE</span><span>05</span></header>
       <h2>Split rings behind the decagon</h2>
-      <div class="pair"><figure><img src="assets/img/cell.png" alt="Double split-ring unit cell"><figcaption>Double split-ring cell</figcaption></figure><figure><img src="assets/img/rings.png" alt="Six columns and five rows of split-ring cells"><figcaption>6 × 5 copper-backed array</figcaption></figure></div><p class="foot">Air gap <strong>h = 2 mm</strong></p>
-      <div class="ruler" data-band="2:6"></div>
+      <div class="pair"><figure><img src="assets/img/rings.png" alt="Split-ring array"><figcaption>6 × 5 copper-backed array</figcaption></figure><figure><img src="assets/img/rings_stack.png" alt="Monopole spaced off the split-ring array"><figcaption>Antenna and reflector stack</figcaption></figure></div><p class="foot">Air gap <strong>h = 2 mm</strong> · Ring trace 0.5 mm · Split gap 2 mm</p>
+      <div class="ruler" data-band=""></div>
       <div class="notes">
-        We repeated the double split-ring cell on a board with continuous copper on the back.
-        We left two millimeters of air between that board and the antenna.
-        This gave us a thin stack to compare with the bare antenna.
+        We used two concentric split rings in each cell on copper-backed FR-4.
+        We left a two-millimeter air gap between the array and the monopole.
       </div>
     </section>
 
     <section class="slide">
-      <header><span>SINGLE ANTENNA / DIRECTIVITY</span><span>07</span></header>
+      <header><span>SINGLE ANTENNA / DIRECTIVITY</span><span>06</span></header>
       <h2>Split rings raise peak directivity</h2>
-      <div class="pair"><figure><img src="assets/plots/directivity_final.png" alt="Bare · peak 3.7 dBi"><figcaption>Bare · peak 3.7 dBi</figcaption></figure><figure><img src="assets/plots/directivity_ms.png" alt="With rings · peak 8.8 dBi"><figcaption>With rings · peak 8.8 dBi</figcaption></figure></div><p class="foot">Maximum in the φ = 0° cut · Three mismatch intervals between 3.0 and 5.6 GHz</p>
+      <div class="result"><div class="pair"><figure><img src="assets/plots/directivity_final.png" alt="Original directivity plot of the bare monopole"><figcaption>Bare · full CST sweep</figcaption></figure><figure><img src="assets/plots/directivity_ms.png" alt="Original directivity plot with the split-ring array"><figcaption>With rings · 1–6 GHz shown</figcaption></figure></div>
+        <div class="callout"><strong>3.7 → 8.8 dBi</strong><p>Peak in the φ = 0° cut over 2–6 GHz. The plots use different axes.</p><p class="detail">The rings introduced three mismatch intervals between 3.0 and 5.6 GHz.</p></div>
+      </div>
       <div class="ruler" data-band="2:6"></div>
       <div class="notes">
-        We took the strongest direction in the same plane at every frequency.
-        The bare case peaked near four gigahertz, and the ring case peaked at 5.9.
-        We also saw three breaks in the match, so the higher peak came with a trade-off.
+        We compare the highest directivity in the same cut over the shared 2–6 GHz window.
+        The bare case peaks near 4 GHz in that window, and the ring case peaks near 5.9 GHz.
+        The loaded match has three breaks.
       </div>
     </section>
 
     <section class="slide">
-      <header><span>TWO-PORT MIMO / LAYOUT</span><span>08</span></header>
+      <header><span>TWO-PORT MIMO / LAYOUT</span><span>07</span></header>
       <h2>Two feeds, one shared ground</h2>
-      <div class="pair"><figure><img src="assets/img/ports.png" alt="Antenna copper showing two parallel feeds"><figcaption>100 × 50 mm antenna board</figcaption></figure><figure><img src="assets/img/patches.png" alt="Rectangular copper patches on the separate substrate"><figcaption>11 × 10 rectangular patches</figcaption></figure></div><p class="foot">Air gap <strong>h = 3.4 mm</strong> · Patches face away from the antenna</p>
-      <div class="ruler" data-band="1.74:15"></div>
+      <div class="pair"><figure><img src="assets/img/ports.png" alt="Antenna copper showing two parallel feeds"><figcaption>100 × 50 mm antenna board</figcaption></figure><figure><img src="assets/img/patches.png" alt="Rectangular copper patches on the separate substrate"><figcaption>11 × 10 rectangular patches</figcaption></figure></div><p class="foot">Air gap <strong>h = 3.4 mm</strong> · R = 13 mm per radiator · Copper patches face away from antenna</p>
+      <div class="ruler" data-band=""></div>
       <div class="notes">
         We placed two parallel decagons on a common board and fed them from the same edge.
         The rectangular patches sit on a second board across a 3.4 millimeter air gap.
@@ -190,53 +189,123 @@ article span { display: block; margin-top: 32px; font-size: 33px; }
     </section>
 
     <section class="slide">
-      <header><span>TWO-PORT MIMO / S₁₁ AND S₂₂</span><span>09</span></header>
+      <header><span>TWO-PORT MIMO / S₁₁ AND S₂₂</span><span>08</span></header>
       <h2>Earlier match, with a gap</h2>
-      <div class="pair"><figure><img src="assets/plots/mimo_s11_without.png" alt="Without patches · starts at 1.80 GHz"><figcaption>Without patches · starts at 1.80 GHz</figcaption></figure><figure><img src="assets/plots/mimo_s11_with.png" alt="With patches · starts at 1.74 GHz"><figcaption>With patches · starts at 1.74 GHz</figcaption></figure></div><p class="foot">Both ports ≤ −10 dB · Gap at 5.47–5.76 GHz · Sweep ends at 15 GHz</p>
+      <div class="result"><figure><img src="assets/plots/mimo_reflection.png" alt="Paper 2 reflection plots for both ports, with and without the metasurface"></figure>
+        <div class="callout"><strong>1.80 → 1.74 GHz</strong><p>Lower matched edge, bare → with patches.</p><p class="detail">With patches, both-port match breaks at 5.47–5.76 GHz. The CST sweep ends at 15 GHz.</p></div>
+      </div>
       <div class="ruler" data-band="1.74:5.47,5.76:15"></div>
       <div class="notes">
-        We counted a frequency as matched only when both ports passed the minus ten decibel line.
-        The patch board moved the start down from 1.80 to 1.74 gigahertz and opened a small gap.
-        Both cases were still matched at 15 gigahertz, where we stopped the sweep.
+        Both ports have to meet the minus ten decibel line.
+        The patch board lowers the start of the match by 0.06 gigahertz, while opening a narrow gap.
+        Both cases are still matched at the end of the sweep.
       </div>
     </section>
 
     <section class="slide">
-      <header><span>TWO-PORT MIMO / S₂₁</span><span>10</span></header>
-      <h2>Higher-frequency isolation improves</h2>
-      <div class="pair"><figure><img src="assets/plots/mimo_s21_without.png" alt="Without patches"><figcaption>Without patches</figcaption></figure><figure><img src="assets/plots/mimo_s21_with.png" alt="With patches"><figcaption>With patches</figcaption></figure></div><p class="foot">Above 4.5 GHz, minimum isolation rises from <strong>13.3 to 16.3 dB</strong></p>
+      <header><span>TWO-PORT MIMO / S₂₁</span><span>09</span></header>
+      <h2>Isolation improves above 4.5 GHz</h2>
+      <div class="result"><figure><img src="assets/plots/mimo_coupling.png" alt="Paper 2 plot of S21 with and without the metasurface"></figure>
+        <div class="callout"><strong>13.3 → 16.3 dB</strong><p>Minimum isolation above 4.5 GHz, bare → with patches.</p><p class="detail">Low-band coupling worsens. The highest S₂₁ rises from −7.7 to −6.7 dB.</p></div>
+      </div>
       <div class="ruler" data-band="4.5:15"></div>
       <div class="notes">
-        Above 4.5 gigahertz, we saw the weakest isolation rise from 13.3 to 16.3 decibels.
-        Near the low band edge we saw the opposite: the strongest S21 went from minus 7.7 to minus 6.7.
-        That low-frequency coupling is where we would focus the next design change.
+        The patch board helps at higher frequencies. The share of matched frequencies with at least 20 decibels of isolation rises from 4 to 57 percent.
+        It makes the lower end worse. The strongest coupling rises by one decibel, and the minimum isolation over 3.1–4.5 GHz does not improve.
       </div>
     </section>
 
     <section class="slide">
-      <header><span>TWO-PORT MIMO / ECC</span><span>11</span></header>
+      <header><span>TWO-PORT MIMO / ECC</span><span>10</span></header>
       <h2>Correlation stays low</h2>
-      <div class="pair">
-        <figure><img src="assets/plots/mimo_ecc_without.png" alt="ECC without the patch board"><figcaption>Without patches · peak 0.037</figcaption></figure>
-        <figure><img src="assets/plots/mimo_ecc_with.png" alt="ECC with the patch board"><figcaption>With patches · peak 0.040</figcaption></figure>
+      <div class="result"><figure><img src="assets/plots/mimo_correlation.png" alt="Paper 2 plot of S-parameter ECC with and without patches"></figure>
+        <div class="callout"><strong>0.037 → 0.040</strong><p>Peak estimated ECC in the matched range, bare → with patches.</p><p class="detail">Both estimates are below 0.01 at 98% of their matched frequencies. Far-field ECC is pending.</p></div>
       </div>
-      <p class="foot">Estimated from S-parameters where both ports match</p>
       <div class="ruler" data-band="1.74:5.47,5.76:15"></div>
       <div class="notes">
         We estimated the envelope correlation coefficient from the S-parameters where both ports matched.
-        The two peaks were close, with both occurring near the low end.
-        FR-4 loss can make the estimate look better, so we still want to check it using the far fields.
+        The peak estimate rises slightly with the patch board. Substrate loss can make these estimates too low, so the far-field check matters.
       </div>
     </section>
 
     <section class="slide">
-      <header><span>PUBLICATIONS</span><span>12</span></header>
+      <header><span>TWO-PORT MIMO / DIRECTIVITY</span><span>11</span></header>
+      <h2>Patches strengthen one lobe</h2>
+      <div class="result"><div class="pair"><figure><img src="assets/plots/mimo_polar_without.png" alt="Paper 2 port 1 radiation pattern without patches"><figcaption>Without patches</figcaption></figure><figure><img src="assets/plots/mimo_polar_with.png" alt="Paper 2 port 1 radiation pattern with patches"><figcaption>With patches</figcaption></figure></div>
+        <div class="callout"><strong>2.77 → 4.19 dBi</strong><p>Port 1 peak in the φ = 90° cut at 8 GHz. The radial scales differ.</p><p class="detail">The lobe narrows from 57.0° to 42.5°. Directivity along θ = 0° falls by about 3 dB for port 1.</p></div>
+      </div>
+      <div class="ruler" data-band=""></div>
+      <div class="notes">
+        At 8 gigahertz in this cut, the strongest lobe for port one gets narrower and moves from 52 to 39 degrees.
+        Port two shows a similar change. Directivity straight out of the board drops, so the effect depends on the direction.
+      </div>
+    </section>
+
+    <section class="slide">
+      <header><span>RESULTS / SUMMARY</span><span>12</span></header>
+      <h2>Key results</h2>
+      <div class="tiles tile-grid-five metrics">
+        <div class="tile"><strong>151.7%</strong><p>Bare single-port fractional bandwidth</p></div>
+        <div class="tile"><strong>8.8 dBi</strong><p>Split-ring peak in the 2–6 GHz cut</p></div>
+        <div class="tile"><strong>16.3 dB</strong><p>Minimum patched MIMO isolation above 4.5 GHz</p></div>
+        <div class="tile"><strong>0.040</strong><p>Peak patched MIMO ECC estimate</p></div>
+        <div class="tile"><strong>4.19 dBi</strong><p>Patched port 1 lobe at 8 GHz, φ = 90°</p></div>
+      </div><p class="slide-note">CST results from the single-port and two-port studies.</p>
+      <div class="ruler" data-band=""></div>
+      <div class="notes">
+        The bare monopole had the widest continuous band of our single-port cases.
+        The split rings increased the peak in the shared frequency window. The patch array helped high-band isolation and strengthened an off-axis lobe.
+        The ECC number is a simulation estimate.
+      </div>
+    </section>
+
+    <section class="slide">
+      <header><span>DESIGN / ADVANTAGES</span><span>13</span></header>
+      <h2>Advantages</h2>
+      <div class="tiles ">
+        <div class="tile"><span class="icon" aria-hidden="true">↔</span><strong>Wide matching</strong><p>1.80 → 1.74 GHz lower edge with patches, with a gap at 5.47–5.76 GHz.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">↑</span><strong>Stronger lobe</strong><p>2.77 → 4.19 dBi for port 1 in the 8 GHz φ = 90° cut.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">⇄</span><strong>High-band isolation</strong><p>13.3 → 16.3 dB minimum above 4.5 GHz.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">∿</span><strong>Low correlation</strong><p>Peak estimated ECC 0.037 bare and 0.040 with patches.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">▤</span><strong>Two ports on one board</strong><p>100 × 50 mm footprint on standard 1.6 mm FR-4.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">▱</span><strong>Unbacked patch layer</strong><p>1.6 mm FR-4 with no copper on the rear, across 3.4 mm of air.</p></div>
+      </div><p class="slide-note">Layout dimensions and simulated comparisons are from Paper 2.</p>
+      <div class="ruler" data-band="1.74:5.47,5.76:15"></div>
+      <div class="notes">
+        The rectangular patch board helps with higher-frequency isolation and changes the pattern in some directions.
+        Both versions keep the estimated ECC low. We used standard FR-4 and left the rear of the patch board bare.
+        The match gap and stronger low-band coupling are the main trade-offs.
+      </div>
+    </section>
+
+    <section class="slide">
+      <header><span>DESIGN / APPLICATIONS</span><span>14</span></header>
+      <h2>Applications</h2>
+      <div class="tiles">
+        <div class="tile"><span class="icon" aria-hidden="true">⌖</span><strong>UWB links and positioning</strong><p>Short-range data and indoor ranging near 6.5 and 8 GHz.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">▥</span><strong>Sub-6 GHz 5G</strong><p>Example n78 band, 3.3–3.8 GHz.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">◉</span><strong>Wi-Fi 6 / 6E</strong><p>2.4 GHz Wi-Fi 6 and 6 GHz Wi-Fi 6E where permitted.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">◇</span><strong>IoT and sensor nodes</strong><p>Example 2.4 GHz radio band.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">▱</span><strong>Through-wall imaging</strong><p>Example 2–4 GHz research radar band. Imaging needs separate tests.</p></div>
+        <div class="tile"><span class="icon" aria-hidden="true">∿</span><strong>Wearable links</strong><p>Example 2.4 GHz body-area radio. On-body matching needs testing.</p></div>
+      </div><p class="slide-note">Potential uses based on simulated matching. Each radio and enclosure still needs testing.</p>
+      <div class="ruler" data-band="1.74:5.47,5.76:15"></div>
+      <div class="notes">
+        These examples sit inside the simulated two-port match. A band that crosses 5.47–5.76 gigahertz cannot use the entire range.
+        We did not test throughput, localization accuracy or product performance. The 2.4 GHz example is in the region where isolation needs the most work.
+        For UWB links and indoor ranging, channels 5 and 9 fit. The imaging and wearable examples only show frequency overlap. We still need to check wall penetration and how the antenna behaves next to the body.
+        Band examples: 3GPP TS 38.104, FCC 23-86, Qorvo DWM3000, the Bluetooth Core Physical Layer Specification, and published 2–4 GHz imaging and 2.4 GHz wearable experiments.
+      </div>
+    </section>
+
+    <section class="slide">
+      <header><span>PUBLICATIONS</span><span>15</span></header>
       <h2>Two papers from the project</h2>
       <div class="papers">
-      <article><small>PAPER 1 / ACCEPTED</small><strong>Tri-band octagonal<br>monopole</strong><span>Square-patch metasurface</span></article>
+      <article><small>PAPER 1 / ACCEPTED</small><strong>Tri-band octagonal<br>monopole</strong><span>4 × 4 square-patch metasurface</span></article>
       <article><small>PAPER 2 / DRAFTED</small><strong>Wideband decagonal<br>MIMO</strong><span>Rectangular-patch metasurface</span></article>
     </div>
-      <div class="ruler" data-band="1.74:15"></div>
+      <div class="ruler" data-band=""></div>
       <div class="notes">
         Our first paper, on a tri-band octagonal monopole and a square-patch surface, was accepted.
         We drafted the second paper around the parallel decagonal pair and its rectangular-patch board.
@@ -245,30 +314,19 @@ article span { display: block; margin-top: 32px; font-size: 33px; }
     </section>
 
     <section class="slide">
-      <header><span>CONCLUSION</span><span>13</span></header>
+      <header><span>CONCLUSION</span><span>16</span></header>
       <h2>What we found and what’s next</h2>
       <div class="papers">
       <article><small>SIMULATION RESULT</small><strong>Better isolation<br>above 4.5 GHz</strong><span>Low-band coupling still needs work</span></article>
       <article><small>NEXT TESTS</small><strong>Decouple and<br>measure</strong><span>Plain FR-4 control · prototypes</span></article>
     </div>
-      <div class="ruler" data-band="1.74:15"></div>
+      <div class="ruler" data-band="4.5:15"></div>
       <div class="notes">
         We achieved a wide match with the bare decagon, and the split rings raised the peak directivity in our chosen cut.
         The patch board helped isolation at higher frequencies, and we would now work on reducing the low-band coupling.
         We would test a plain FR-4 board to separate its effect from the copper pattern.
-        We would then build prototypes and check port responses, radiation, realised gain and far-field ECC.
-      </div>
-    </section>
-
-    <section class="slide closing">
-      <header><span>NIT SILCHAR / ECE PROJECT</span><span>14</span></header>
-      <h2>Thank you</h2>
-      <div class="end"><img src="assets/img/logo.png" alt="National Institute of Technology Silchar logo"><p>Questions?</p></div>
-
-      <div class="notes">
-        We thank our guides and the ECE department for supporting the work.
-        We are happy to walk through the design choices or the simulation results.
-        We can also discuss what we would measure first on a prototype.
+        We would then build prototypes and measure the port responses and far fields. We still need realised gain, efficiency and far-field ECC.
+        Thank you to our guides and the ECE department.
       </div>
     </section>
 </main>
@@ -281,7 +339,7 @@ scale();
 
 for (const ruler of document.querySelectorAll('.ruler')) {
   ruler.setAttribute('aria-label', 'Frequency ruler, 1 to 16 gigahertz');
-  for (const range of ruler.dataset.band.split(',')) {
+  for (const range of ruler.dataset.band.split(',').filter(Boolean)) {
     const [start, end] = range.split(':').map(Number);
     const band = document.createElement('span');
     band.className = 'band';

@@ -11,6 +11,7 @@ const { pathToFileURL } = require('url');
   const out = path.join(dir, 'slides');
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({
+    executablePath: process.env.ENDSEM_CHROMIUM,
     args: process.env.ENDSEM_SINGLE_PROCESS ? ["--single-process", "--disable-gpu"] : [],
   });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });

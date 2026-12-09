@@ -12,7 +12,6 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
-from PIL import Image
 
 from docx_helpers import (
     CENTER, JUSTIFY, TEMPLATE, field, heading, image, para, seq_caption,
@@ -21,8 +20,7 @@ from docx_helpers import (
 
 REPORT = Path(__file__).resolve().parent
 ROOT = REPORT.parent
-FIGURES = ROOT / "figures"
-LONG_REPORT = REPORT / "endsem_inputs/EndSem_Report_long_53p.pdf"
+MIDSEM = REPORT / "endsem_inputs/MidSem_Report_submitted.pdf"
 PAPER = ROOT / "paper2/Paper2_Decagonal_MIMO_PatchMetasurface.docx"
 OUT = REPORT / "EndSem_Report.docx"
 TITLE = "Wideband MIMO Antenna with Metasurface"
@@ -156,12 +154,15 @@ def front_matter(doc: DocxDocument, logo: Path) -> None:
     paragraph(doc, "We used CST simulations to study what happens when a patterned surface is brought near "
               "a wideband printed antenna. We began with one decagonal monopole and adjusted the feed region "
               "and the patch size. The bare antenna met the −10 dB limit from 2.16 to 15.73 GHz. With a "
-              "copper-backed split-ring array across a 2 mm air gap, the peak directivity in the plane we "
-              "checked went from 3.7 to 8.8 dBi. The array also introduced gaps in the match.")
+              "copper-backed split-ring array across a 2 mm air gap, the largest directivity in the φ = 0° cut "
+              "peaked near 8.8 dBi over 2–6 GHz. It peaked near 3.7 dBi without the array. "
+              "The array also introduced gaps in the match.")
     paragraph(doc, "We then evaluated two parallel monopoles on a common board. An 11 × 10 copper patch "
-              "array placed across a 3.4 mm gap brought the common band edge down to 1.74 GHz. With the board removed, it was 1.80 GHz. "
-              "Both ports met the matching limit up to the 15 GHz simulation endpoint outside the "
-              "5.47–5.76 GHz gap. Above 4.5 GHz the weakest isolation was 16.3 dB with the array and 13.3 dB without it. "
+              "array sat 3.4 mm from the antenna board. With the array, both ports started to match "
+              "at 1.74 GHz instead of 1.80 GHz. "
+              "Both cases stayed matched up to the 15 GHz simulation endpoint, with a 5.47–5.76 GHz "
+              "break in the match with the array. Above 4.5 GHz the weakest isolation was 16.3 dB "
+              "with the array and 13.3 dB without it. "
               "The strongest coupling near the low end increased. The highest correlation "
               "estimated from the S-parameters was 0.040 with the array. We still need prototype data "
               "and a comparison of realised gain.")
@@ -178,12 +179,13 @@ def front_matter(doc: DocxDocument, logo: Path) -> None:
     page_numbers(doc, 1, "decimal")
 
 
-def single_antenna(doc: DocxDocument) -> None:
+def single_antenna(doc: DocxDocument, media: Path) -> None:
     chapter(doc, 2)
     paragraph(doc, "Fig. 1 shows the decagon and its feed. The flat lower edge of the patch faces "
-              "the coplanar waveguide (CPW). We printed the signal strip beside its two grounds, all on the front copper layer. We used FR-4 with εr = 4.3 and tan δ = 0.025. Table 1 "
+              "the coplanar waveguide (CPW). We modelled the signal strip between two grounds on the front copper layer. "
+              "We used FR-4 with εr = 4.3 and tan δ = 0.025. Table 1 "
               "gives the dimensions of the final model.")
-    exhibit(doc, FIGURES / "cst_single_geometry.png", 5.9, 1, "Geometry of the single CPW-fed decagon.")
+    exhibit(doc, media / "mid-006.png", 3.4, 1, "Optimised single CPW-fed decagon (submitted mid-semester, Fig. 5a).")
     seq_caption(doc, "Table", 1, "Final dimensions of the single antenna.", above=True)
     table(doc, ["Feature", "Dimension (mm)"], [
         ["FR-4 board (length × width × thickness)", "50 × 50 × 1.6"],
@@ -192,48 +194,47 @@ def single_antenna(doc: DocxDocument) -> None:
         ["Patch-to-ground gap, p", "0.73"],
         ["Feed strip width, Wf", "3.0"],
         ["CPW slot width, g", "0.5"],
-        ["Each ground plane (length × width)", "18 × 23"],
-        ["Clearance above the patch", "2.7"],
+        ["Patch centre on the feed axis", "8"],
+        ["Copper thickness", "0.035"],
     ], [4.1, 1.8], size=11)
 
     heading(doc, "Ground Edge and Patch Radius", level=2, page_break=True)
-    paragraph(doc, "We moved the ground edge from −20 to −7 mm with R held at 15 mm (Fig. 2a). "
-              "Only the −7 mm setting met the matching limit throughout 3.1–10.6 GHz.")
-    paragraph(doc, "We then held Lg at −7 mm and tried radii from 4 to 15 mm (Fig. 2b). The "
-              "15 mm patch joined the separate dips into a continuous matched band, with a smaller "
-              "feed gap because the patch centre stayed fixed.")
-    for panel, name in [("(a) Ground-edge sweep", "Lg"), ("(b) Patch-radius sweep", "R")]:
+    paragraph(doc, "We swept the ground edge from −20 to −7 mm at R = 15 mm (Fig. 2a). "
+              "The patch-to-ground gap fell from 13.73 to 0.73 mm. The −7 mm setting gave the best wideband match.")
+    paragraph(doc, "Next we kept the edge at −7 mm and varied the radius from 4 to 15 mm (Fig. 2b). "
+              "At 15 mm the resonance dips joined into one broad matched band.")
+    for panel, number in [("(a) Ground-edge sweep", 4), ("(b) Patch-radius sweep", 5)]:
         para(doc, panel, size=10, align=CENTER, keep_next=True)
-        image(doc, FIGURES / f"cst_single_{name}_sweep.png", 5.9)
-    seq_caption(doc, "Fig.", 2, "CST reflection sweeps used to select the final geometry.")
+        image(doc, media / f"mid-{number:03}.png", 5.9)
+    seq_caption(doc, "Fig.", 2, "CST reflection sweeps (submitted mid-semester, Figs. 3 and 4).")
 
     heading(doc, "Final Input Match", level=2, page_break=True)
     paragraph(doc, "In the final CST run, the bare antenna stayed below −10 dB between 2.16 and "
-              "15.73 GHz (Fig. 3). We used this run for the band edges because several trial curves "
-              "in the ground sweep showed abrupt jumps from the solver sampling.")
-    exhibit(doc, FIGURES / "cst_single_final_s11_markers.png", 5.9, 3,
-            "S₁₁ of the tuned bare antenna with frequency markers.")
+              "15.73 GHz (151.7% fractional bandwidth). The deepest dip was −32.65 dB at 2.73 GHz (Fig. 3). "
+              "The final run used refined sweeps to remove numerical steps seen in the earlier plots.")
+    exhibit(doc, media / "mid-007.png", 5.9, 3,
+            "S₁₁ of the tuned antenna (submitted mid-semester, Fig. 5b).")
 
 
-def split_rings(doc: DocxDocument) -> None:
+def split_rings(doc: DocxDocument, media: Path) -> None:
     chapter(doc, 3, False)
-    paragraph(doc, "Fig. 4 shows the double split-ring cell and its 6 × 5 arrangement. We used a "
-              "1.6 mm FR-4 board with a continuous copper layer on its back. We left 2 mm of air "
-              "between the boards to keep the stack thin.")
-    two_images(doc, FIGURES / "cst_metasurface_cell.png", FIGURES / "cst_metasurface_top.png", width=2.25)
-    seq_caption(doc, "Fig.", 4, "Split-ring surface in CST. (a) Unit cell. (b) Array.")
+    paragraph(doc, "We left 2 mm of air between the antenna and the copper-backed 1.6 mm FR-4 "
+              "board. Fig. 4 shows the 6 × 5 array and one cell in detail. Each cell has two rings with "
+              "radii of 5–5.5 mm and 7–7.5 mm, a 0.5 mm trace width and a 2 mm split.")
+    array = media / "mid-008.png"
+    two_images(doc, array, array, width1=1.75, width2=2.35, crop1=(172, 190, 340, 356))
+    seq_caption(doc, "Fig.", 4, "Double-ring cell (detail) and the full array (submitted mid-semester, Fig. 6).")
 
     heading(doc, "Directivity and Input Match", level=2, page_break=True)
-    paragraph(doc, "We compared the largest directivity in the φ = 0° cut at each frequency (Fig. 5). "
-              "The bare curve peaked at 3.7 dBi near 4 GHz. The curve with the split rings peaked "
-              "at 8.8 dBi at 5.9 GHz. Across 2–6 GHz, the mean rose from 2.3 to 3.9 dBi, with "
-              "some frequencies favouring the bare antenna.")
-    exhibit(doc, FIGURES / "fig_directivity_compare.png", 5.9, 5,
-            "Largest directivity in the φ = 0° cut, for the bare antenna and the 2 mm stack.")
-    paragraph(doc, "The thin stack opened three mismatch intervals between 3.0 and 5.6 GHz. "
-              "An openEMS check also showed poor low-band matching with copper close behind the "
-              "antenna and recovery as the gap approached 30 mm. We did not make a directivity "
-              "comparison against a plain copper plate at the same spacing.")
+    paragraph(doc, "Over 2–6 GHz in Fig. 5, the φ = 0° directivity peaks were "
+              "about 3.7 dBi near 4 GHz without the surface and 8.8 dBi at 5.9 GHz with it. "
+              "These peaks are at different frequencies.")
+    image(doc, media / "mid-011.png", 5.45)
+    exhibit(doc, media / "mid-012.png", 5.45, 5,
+            "Largest directivity in the φ = 0° cut. Bare antenna above, 2 mm stack below. The submitted plots use different scales.")
+    paragraph(doc, "The thin stack opened three mismatch intervals between about 3.0 and 5.6 GHz. "
+              "A separate openEMS gap study found poor low-band matching with a nearby copper backing "
+              "and better matching near a 30 mm separation.")
 
 
 def mimo(doc: DocxDocument, media: Path) -> None:
@@ -245,7 +246,7 @@ def mimo(doc: DocxDocument, media: Path) -> None:
             "Two-port CST model viewed from the rectangular-patch side.")
     paragraph(doc, "We patterned the second FR-4 board with 11 × 10 copper rectangles, about "
               "8.1 mm long and 4.1 mm wide. Both boards are 1.6 mm thick, with a 3.4 mm air gap and the "
-              "patches facing away from the antenna. The open gaps between patches give the sheet "
+              "patches facing away from the antenna. Both rear faces are bare. The open gaps between patches give the sheet "
               "a capacitive response when the cells are electrically small [9]. We ran the same "
               "CST frequency-domain setup with the sheet in place and with its board removed.")
 
@@ -284,8 +285,8 @@ def mimo(doc: DocxDocument, media: Path) -> None:
         ["Realised gain", "Pending evaluation", "Pending evaluation"],
     ], [2.8, 1.45, 1.65], size=10.5)
     paragraph(doc, "At 8 GHz, the strongest lobe of port 1 in the φ = 90° cut rises from 2.77 "
-              "to 4.19 dBi in directivity. The current manuscript calls for evaluating realised "
-              "gain and efficiency in both configurations. We therefore leave the gain comparison open.")
+              "to 4.19 dBi, while the value along θ = 0° drops. In the plane of the boards, the maximum falls from 5.3 to 3.2 dBi. "
+              "These are directivity values. We still need to evaluate realised gain and efficiency.")
 
 
 def body(doc: DocxDocument, media: Path) -> None:
@@ -310,8 +311,8 @@ def body(doc: DocxDocument, media: Path) -> None:
     paragraph(doc, "These studies led us to a different comparison. We kept the two feeds parallel "
               "on a shared ground and removed only the unbacked patch board between runs. This "
               "let us see where the added board helped the isolation and where it hurt it.")
-    single_antenna(doc)
-    split_rings(doc)
+    single_antenna(doc, media)
+    split_rings(doc, media)
     mimo(doc, media)
     chapter(doc, 5, False)
     paragraph(doc, "Paper 1 was accepted for publication [12]. It covers a tri-band octagonal "
@@ -348,12 +349,7 @@ def bibliography(doc: DocxDocument) -> None:
 
 
 def build(work: Path) -> None:
-    prefix = work / "cover"
-    subprocess.run(["pdfimages", "-f", "1", "-l", "1", "-png", str(LONG_REPORT), str(prefix)], check=True)
-    logo = work / "logo.png"
-    with Image.open(work / "cover-000.png") as rgb, Image.open(work / "cover-001.png") as mask:
-        rgb.putalpha(mask)
-        rgb.save(logo)
+    subprocess.run(["pdfimages", "-png", str(MIDSEM), str(work / "mid")], check=True)
     with ZipFile(PAPER) as package:
         for number in (9, 12, 13, 14):
             name = f"image{number}.png"
@@ -370,7 +366,7 @@ def build(work: Path) -> None:
     section.header_distance = section.footer_distance = Inches(0.42)
     doc.core_properties.title = TITLE
     doc.core_properties.author = ", ".join(name for name, _ in STUDENTS)
-    front_matter(doc, logo)
+    front_matter(doc, work / "mid-000.png")
     body(doc, work)
     bibliography(doc)
     doc.save(OUT)

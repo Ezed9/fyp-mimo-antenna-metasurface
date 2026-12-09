@@ -4,12 +4,14 @@ from pathlib import Path
 import re
 from statistics import mean, pstdev
 import subprocess
+from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 REPORT = Path(__file__).resolve().parent
 ROOT = REPORT.parent
 TARGET = REPORT / "EndSem_Report.docx"
+SUBMITTED_MIDSEM = REPORT / "endsem_inputs/MidSem_Report_submitted.pdf"
 OUTPUT = REPORT / "review/EndSem_checks.md"
 NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 GRAM_SIZE = 8
@@ -63,6 +65,18 @@ def grams(text: str) -> Iterator[tuple[str, ...]]:
 def source_text(path: Path) -> str:
     if path.suffix.lower() == ".docx":
         return "\n".join(word_paragraphs(path, source=True))
+    if path == SUBMITTED_MIDSEM:
+        with TemporaryDirectory(prefix="endsem-ocr-") as directory:
+            pages = Path(directory)
+            subprocess.run(["pdftoppm", "-r", "300", "-png", str(path), str(pages / "page")], check=True)
+            text = "\n".join(
+                subprocess.run(["tesseract", "stdin", "stdout"], input=page.read_bytes(),
+                               capture_output=True, check=True).stdout.decode("utf-8")
+                for page in sorted(pages.glob("page-*.png"))
+            )
+        if not text.strip():
+            raise ValueError(f"OCR produced no text for {path}")
+        return text
     text = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True,
                           text=True, encoding="utf-8", check=True).stdout
     return re.sub(r"(?<=\w)-[ \t]*\n[ \t]*(?=\w)", "", text)
@@ -128,6 +142,8 @@ def build_check() -> str:
     for path in source_paths():
         shared = target.keys() & set(grams(source_text(path)))
         label = path.relative_to(ROOT).as_posix()
+        if path == SUBMITTED_MIDSEM:
+            label += " (300 dpi OCR)"
         percent = 100 * len(shared) / len(target)
         lines.append(f"| `{label}` | {len(shared)} | {len(target)} | {percent:.2f}% |")
         for gram in sorted(shared):

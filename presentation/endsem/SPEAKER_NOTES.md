@@ -10,21 +10,13 @@ In the second part, we moved to two ports and tested what a patch board did to t
 
 ## 2. Wide matching, weaker coupling
 
-We wanted to keep a wide input match as we moved from one antenna to two.
+We tuned the ground edge and patch radius first. Then we compared the bare monopole with a copper-backed split-ring board.
 
 On the shared board, power from one feed can reach the other.
 
-We used CST to check how a nearby patterned board changed that behavior across frequency.
+For two ports, we switched to an unbacked rectangular-patch board and checked its effect in CST.
 
-## 3. From one feed to two
-
-We first adjusted the ground position and the patch radius.
-
-Once we had a continuous match, we compared the bare antenna with a copper-backed split-ring board.
-
-We then ran a separate two-port comparison using an unbacked rectangular-patch board.
-
-## 4. The tuned decagon
+## 3. The tuned decagon
 
 We put the feed and both ground planes on the same copper layer.
 
@@ -32,31 +24,27 @@ Moving the ground edge closer helped us keep the antenna matched across the UWB 
 
 With the final patch radius, the separate matching dips joined up.
 
-## 5. One continuous matched band
+## 4. One continuous matched band
 
-We checked the band edges on the final CST run.
+The tuning joined several separate dips into one matched band.
 
-The match stayed below minus ten decibels from 2.16 to 15.73 gigahertz.
+The bare monopole covers the full UWB target. The plot is from our submitted mid-semester report.
 
-That covers the full UWB range we set out to reach.
+## 5. Split rings behind the decagon
 
-## 6. Split rings behind the decagon
+We used two concentric split rings in each cell on copper-backed FR-4.
 
-We repeated the double split-ring cell on a board with continuous copper on the back.
+We left a two-millimeter air gap between the array and the monopole.
 
-We left two millimeters of air between that board and the antenna.
+## 6. Split rings raise peak directivity
 
-This gave us a thin stack to compare with the bare antenna.
+We compare the highest directivity in the same cut over the shared 2–6 GHz window.
 
-## 7. Split rings raise peak directivity
+The bare case peaks near 4 GHz in that window, and the ring case peaks near 5.9 GHz.
 
-We took the strongest direction in the same plane at every frequency.
+The loaded match has three breaks.
 
-The bare case peaked near four gigahertz, and the ring case peaked at 5.9.
-
-We also saw three breaks in the match, so the higher peak came with a trade-off.
-
-## 8. Two feeds, one shared ground
+## 7. Two feeds, one shared ground
 
 We placed two parallel decagons on a common board and fed them from the same edge.
 
@@ -64,31 +52,59 @@ The rectangular patches sit on a second board across a 3.4 millimeter air gap.
 
 For the comparison, we removed that board and kept the rest of the CST setup the same.
 
-## 9. Earlier match, with a gap
+## 8. Earlier match, with a gap
 
-We counted a frequency as matched only when both ports passed the minus ten decibel line.
+Both ports have to meet the minus ten decibel line.
 
-The patch board moved the start down from 1.80 to 1.74 gigahertz and opened a small gap.
+The patch board lowers the start of the match by 0.06 gigahertz, while opening a narrow gap.
 
-Both cases were still matched at 15 gigahertz, where we stopped the sweep.
+Both cases are still matched at the end of the sweep.
 
-## 10. Higher-frequency isolation improves
+## 9. Isolation improves above 4.5 GHz
 
-Above 4.5 gigahertz, we saw the weakest isolation rise from 13.3 to 16.3 decibels.
+The patch board helps at higher frequencies. The share of matched frequencies with at least 20 decibels of isolation rises from 4 to 57 percent.
 
-Near the low band edge we saw the opposite: the strongest S21 went from minus 7.7 to minus 6.7.
+It makes the lower end worse. The strongest coupling rises by one decibel, and the minimum isolation over 3.1–4.5 GHz does not improve.
 
-That low-frequency coupling is where we would focus the next design change.
-
-## 11. Correlation stays low
+## 10. Correlation stays low
 
 We estimated the envelope correlation coefficient from the S-parameters where both ports matched.
 
-The two peaks were close, with both occurring near the low end.
+The peak estimate rises slightly with the patch board. Substrate loss can make these estimates too low, so the far-field check matters.
 
-FR-4 loss can make the estimate look better, so we still want to check it using the far fields.
+## 11. Patches strengthen one lobe
 
-## 12. Two papers from the project
+At 8 gigahertz in this cut, the strongest lobe for port one gets narrower and moves from 52 to 39 degrees.
+
+Port two shows a similar change. Directivity straight out of the board drops, so the effect depends on the direction.
+
+## 12. Key results
+
+The bare monopole had the widest continuous band of our single-port cases.
+
+The split rings increased the peak in the shared frequency window. The patch array helped high-band isolation and strengthened an off-axis lobe.
+
+The ECC number is a simulation estimate.
+
+## 13. Advantages
+
+The rectangular patch board helps with higher-frequency isolation and changes the pattern in some directions.
+
+Both versions keep the estimated ECC low. We used standard FR-4 and left the rear of the patch board bare.
+
+The match gap and stronger low-band coupling are the main trade-offs.
+
+## 14. Applications
+
+These examples sit inside the simulated two-port match. A band that crosses 5.47–5.76 gigahertz cannot use the entire range.
+
+We did not test throughput, localization accuracy or product performance. The 2.4 GHz example is in the region where isolation needs the most work.
+
+For UWB links and indoor ranging, channels 5 and 9 fit. The imaging and wearable examples only show frequency overlap. We still need to check wall penetration and how the antenna behaves next to the body.
+
+Band examples: 3GPP TS 38.104, FCC 23-86, Qorvo DWM3000, the Bluetooth Core Physical Layer Specification, and published 2–4 GHz imaging and 2.4 GHz wearable experiments.
+
+## 15. Two papers from the project
 
 Our first paper, on a tri-band octagonal monopole and a square-patch surface, was accepted.
 
@@ -96,7 +112,7 @@ We drafted the second paper around the parallel decagonal pair and its rectangul
 
 The second paper reports simulations, and we still have measurements to do.
 
-## 13. What we found and what’s next
+## 16. What we found and what’s next
 
 We achieved a wide match with the bare decagon, and the split rings raised the peak directivity in our chosen cut.
 
@@ -104,12 +120,6 @@ The patch board helped isolation at higher frequencies, and we would now work on
 
 We would test a plain FR-4 board to separate its effect from the copper pattern.
 
-We would then build prototypes and check port responses, radiation, realised gain and far-field ECC.
+We would then build prototypes and measure the port responses and far fields. We still need realised gain, efficiency and far-field ECC.
 
-## 14. Thank you
-
-We thank our guides and the ECE department for supporting the work.
-
-We are happy to walk through the design choices or the simulation results.
-
-We can also discuss what we would measure first on a prototype.
+Thank you to our guides and the ECE department.
