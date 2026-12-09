@@ -12,11 +12,11 @@ With two ports, the patch board pushed the lower match edge to 1.74 gigahertz an
 
 ## 3. Wide matching, weaker coupling
 
-We tuned the ground edge and patch radius first. Then we compared the bare monopole with a copper-backed split-ring board.
+We tuned the ground edge and patch radius first. Then we compared the bare monopole with a split-ring board.
 
 On the shared board, power from one feed can reach the other.
 
-For two ports, we switched to an unbacked rectangular-patch board and checked its effect in CST.
+For two ports, we switched to a rectangular-patch board and checked its effect in CST.
 
 ## 4. The tuned decagon
 
@@ -32,7 +32,7 @@ The tuned decagon stayed matched from 2.16 to 15.73 gigahertz. That gives 151.7 
 
 ## 6. Split rings behind the decagon
 
-We used two concentric split rings in each cell on copper-backed FR-4.
+We used two concentric split rings in each cell on FR-4, with no copper on the back.
 
 We left a two-millimeter air gap between the array and the monopole.
 

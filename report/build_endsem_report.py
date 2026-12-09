@@ -158,7 +158,7 @@ def front_matter(doc: DocxDocument, logo: Path) -> None:
     front_title("ABSTRACT")
     paragraph(doc, "In CST the tuned decagon achieved 151.7% fractional bandwidth. Its −10 dB band "
               "was 2.16–15.73 GHz, and S₁₁ reached −32.65 dB. With a 2 mm air gap, "
-              "the copper-backed split rings raised the peak directivity in the φ = 0° cut from about "
+              "the split-ring metasurface raised the peak directivity in the φ = 0° cut from about "
               "3.7 to 8.8 dBi over the shared 2–6 GHz window.")
     paragraph(doc, "Our two-port MIMO design is still in progress. In its current CST model, the rectangular patch board put 57% of the "
               "common match above or at 20 dB isolation, up from 4%. Above 4.5 GHz, the weakest isolation "
@@ -230,7 +230,7 @@ def single_antenna(doc: DocxDocument, media: Path) -> None:
     ], [4.1, 1.8], size=11)
 
     heading(doc, "7. Metasurface Design", level=2)
-    paragraph(doc, "The 6 × 5 array sat on 1.6 mm FR-4 with copper across its back. Each cell held two concentric rings. The inner radius ranged from 5 to 5.5 mm and the outer from 7 to 7.5 mm. "
+    paragraph(doc, "The 6 × 5 array sat on 1.6 mm FR-4 with no copper on its back. Each cell held two concentric rings. The inner radius ranged from 5 to 5.5 mm and the outer from 7 to 7.5 mm. "
               "The ring traces are 0.5 mm wide and each split is 2 mm (Fig. 6).")
     array = media / "mid-008.png"
     two_images(doc, array, array, width1=1.05, width2=1.45, crop1=(172, 190, 340, 356))
@@ -352,7 +352,7 @@ def body(doc: DocxDocument, media: Path) -> None:
     chapter(doc, 5, False)
     paragraph(doc, "At the review we proposed moving to orthogonal elements and then making "
               "prototypes. For Phase II we first tested two parallel elements on a shared ground "
-              "and switched from backed rings to an unbacked rectangular-patch board.")
+              "and switched from split rings to a rectangular-patch board.")
     chapter(doc, 6, False)
     paragraph(doc, "The review set out a thin reflector and a multiport design with isolation and correlation checks. "
               "It also proposed a metal-plate benchmark at equal spacing. "
