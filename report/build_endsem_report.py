@@ -35,24 +35,29 @@ GUIDES = [
     ("Mr. Sovan Bhattacharya", "PhD Scholar, Department of ECE"),
 ]
 CHAPTERS = [
-    (1, "1. Introduction", 1),
-    (1, "2. Literature and Gap", 1),
-    (1, "3. Single Antenna Design", 2),
-    (1, "4. Split-Ring Metasurface", 4),
-    (1, "5. Two-Port MIMO with Metasurface", 6),
-    (1, "6. Publications", 9),
-    (1, "7. Conclusion and Future Work", 9),
-    (1, "References", 10),
+    (1, "Introduction", 1),
+    (1, "Literature Review", 1),
+    (1, "Methodology / Proposed Work", 2),
+    (1, "Work Done Till Mid-Semester", 7),
+    (1, "Challenges Encountered and Addressed", 7),
+    (1, "Work Plan for Next Phase", 7),
+    (1, "Expected Outcomes", 7),
+    (1, "Phase II: Two-Port MIMO with Metasurface", 8),
+    (1, "Publications", 11),
+    (1, "Summary of Results", 11),
+    (1, "Conclusion", 11),
+    (1, "Future Work", 11),
+    (1, "References", 12),
 ]
 
 
 def paragraph(doc: DocxDocument, text: str) -> None:
     p = para(doc, text, size=12, space_after=8)
-    p.paragraph_format.line_spacing = 1.35
+    p.paragraph_format.line_spacing = 1.18
 
 
 def chapter(doc: DocxDocument, index: int, page_break: bool = True) -> None:
-    p = heading(doc, CHAPTERS[index][1].upper(), page_break=page_break)
+    p = heading(doc, CHAPTERS[index][1], page_break=page_break)
     p.paragraph_format.space_after = Pt(10)
 
 
@@ -72,20 +77,21 @@ def page_numbers(doc: DocxDocument, start: int, fmt: str) -> None:
 
 
 def front_matter(doc: DocxDocument, logo: Path) -> None:
+    para(doc, "B. Tech. PROJECT REPORT (End-Semester Evaluation)", size=12, align=CENTER, space_after=18)
     para(doc, "WIDEBAND MIMO ANTENNA WITH\nMETASURFACE", size=22, align=CENTER,
          space_after=18).runs[0].bold = True
     para(doc, "**A Project Report**\n*submitted towards the degree of*\n"
          "*Bachelor of Technology in Electronics and Communication Engineering*",
          size=12, align=CENTER, space_after=25)
+    logo_paragraph = image(doc, logo, 1.35)
+    logo_paragraph.paragraph_format.space_before = Pt(0)
+    logo_paragraph.paragraph_format.space_after = Pt(15)
     para(doc, "**Submitted by**", size=12, align=CENTER, space_after=6)
     for name, roll in STUDENTS:
         para(doc, f"**{name.upper()} ({roll})**", size=14, align=CENTER, space_after=6)
     para(doc, "*Under the guidance of*", size=12, align=CENTER, space_after=6).paragraph_format.space_before = Pt(12)
     for (name, role), suffix in zip(GUIDES, ("", " (CO-GUIDE)")):
         para(doc, f"**{name.upper()}{suffix}**\n{role}", size=12, align=CENTER, space_after=13)
-    logo_paragraph = image(doc, logo, 1.35)
-    logo_paragraph.paragraph_format.space_before = Pt(18)
-    logo_paragraph.paragraph_format.space_after = Pt(20)
     para(doc, "**DEPARTMENT OF ELECTRONICS AND COMMUNICATION ENGINEERING**\n"
          "**NATIONAL INSTITUTE OF TECHNOLOGY SILCHAR,**\n"
          "**SILCHAR, ASSAM (INDIA)-788010**\n**DECEMBER 2026**", size=11, align=CENTER)
@@ -151,21 +157,17 @@ def front_matter(doc: DocxDocument, logo: Path) -> None:
     para(doc, ", ".join(name for name, _ in STUDENTS), size=11, align=WD_ALIGN_PARAGRAPH.RIGHT)
 
     front_title("ABSTRACT")
-    paragraph(doc, "We used CST simulations to study what happens when a patterned surface is brought near "
-              "a wideband printed antenna. We began with one decagonal monopole and adjusted the feed region "
-              "and the patch size. The bare antenna met the −10 dB limit from 2.16 to 15.73 GHz. With a "
-              "copper-backed split-ring array across a 2 mm air gap, the largest directivity in the φ = 0° cut "
-              "peaked near 8.8 dBi over 2–6 GHz. It peaked near 3.7 dBi without the array. "
-              "The array also introduced gaps in the match.")
-    paragraph(doc, "We then evaluated two parallel monopoles on a common board. An 11 × 10 copper patch "
-              "array sat 3.4 mm from the antenna board. With the array, both ports started to match "
-              "at 1.74 GHz instead of 1.80 GHz. "
-              "Both cases stayed matched up to the 15 GHz simulation endpoint, with a 5.47–5.76 GHz "
-              "break in the match with the array. Above 4.5 GHz the weakest isolation was 16.3 dB "
-              "with the array and 13.3 dB without it. "
-              "The strongest coupling near the low end increased. The highest correlation "
-              "estimated from the S-parameters was 0.040 with the array. We still need prototype data "
-              "and a comparison of realised gain.")
+    paragraph(doc, "In CST the tuned decagon achieved 151.7% fractional bandwidth. Its −10 dB band "
+              "was 2.16–15.73 GHz, and S₁₁ reached −32.65 dB. With a 2 mm air gap, "
+              "the copper-backed split rings raised the peak directivity in the φ = 0° cut from about "
+              "3.7 to 8.8 dBi over the shared 2–6 GHz window.")
+    paragraph(doc, "For our parallel two-port design, the rectangular patch board put 57% of the "
+              "common match above or at 20 dB isolation, up from 4%. Above 4.5 GHz, the weakest isolation "
+              "reached 16.3 dB versus 13.3 dB without the board. With patches, both ports matched over "
+              "1.74–5.47 GHz and again from 5.76 GHz to the 15 GHz sweep endpoint. Both configurations "
+              "gave S-parameter ECC below 0.01 at 98% of their respective jointly matched frequencies. "
+              "At 8 GHz, port 1 reached 4.19 dBi in the φ = 90° cut and its half-power beamwidth "
+              "narrowed from 57.0° to 42.5°.")
     para(doc, "**Keywords**  Printed monopole, coplanar waveguide, wideband MIMO, patch array, port isolation",
          size=11, align=JUSTIFY)
 
@@ -181,12 +183,39 @@ def front_matter(doc: DocxDocument, logo: Path) -> None:
 
 def single_antenna(doc: DocxDocument, media: Path) -> None:
     chapter(doc, 2)
-    paragraph(doc, "Fig. 1 shows the decagon and its feed. The flat lower edge of the patch faces "
-              "the coplanar waveguide (CPW). We modelled the signal strip between two grounds on the front copper layer. "
-              "We used FR-4 with εr = 4.3 and tan δ = 0.025. Table 1 "
-              "gives the dimensions of the final model.")
-    exhibit(doc, media / "mid-006.png", 3.4, 1, "Optimised single CPW-fed decagon (submitted mid-semester, Fig. 5a).")
-    seq_caption(doc, "Table", 1, "Final dimensions of the single antenna.", above=True)
+    heading(doc, "1. Overall Workflow and Methodology", level=2)
+    paragraph(doc, "We built the bare monopole, tuned the ground edge, and then varied the patch radius. "
+              "We added the split rings after selecting the best bare geometry. Fig. 1 shows the original "
+              "workflow, including the four-port plan we carried into the second semester.")
+    exhibit(doc, media / "mid-001.png", 5.9, 1, "Workflow from the submitted mid-semester report.")
+    heading(doc, "2. CST Microwave Studio Simulation Setup", level=2)
+    paragraph(doc, "In CST Studio Suite 2019 we swept 0–18 GHz in the frequency domain and let the "
+              "tetrahedral mesh adapt. A waveguide port drove the nominal 50 Ω coplanar waveguide (CPW). "
+              "The FR-4 model used εr = 4.3 and tan δ = 0.025.")
+    heading(doc, "3. Initial Antenna Design and Baseline S₁₁ Performance", level=2)
+    paragraph(doc, "Our starting decagon had a 15 mm circumradius. With the ground edge at −20 mm, "
+              "the 13.73 mm clearance left the reflection mostly between −3 and −8 dB, as Fig. 2 shows.")
+    two_images(doc, media / "mid-002.png", media / "mid-003.png", width1=1.5, width2=4.1)
+    seq_caption(doc, "Fig.", 2, "Initial CST geometry and baseline reflection from the submission.")
+
+    heading(doc, "4. Parametric Optimization of Ground Patch Length (Lᵍ Sweep)", level=2, page_break=True)
+    paragraph(doc, "We held the radius at 15 mm and advanced the ground edge from −20 to −7 mm. "
+              "As the gap shrank to 0.73 mm, the first resonance shifted from 1.6 to 2.73 GHz. "
+              "The −7 mm position gave the best match across the sweep (Fig. 3).")
+    exhibit(doc, media / "mid-004.png", 5.9, 3, "Submitted ground-edge sweep.")
+    heading(doc, "5. Parametric Optimization of Radiating Patch Radius (R Sweep)", level=2)
+    paragraph(doc, "With the edge fixed, we tested radii from 4 to 15 mm. The smaller patches "
+              "with radii of 4–8 mm put the modes above 6 GHz. At 15 mm the dips linked up into "
+              "a broad matched band (Fig. 4).")
+    exhibit(doc, media / "mid-005.png", 5.9, 4, "Submitted patch-radius sweep.")
+
+    heading(doc, "6. Optimized Monopole Antenna Performance", level=2, page_break=True)
+    paragraph(doc, "The bare antenna met the −10 dB limit from 2.16 to 15.73 GHz. At 2.73 GHz S₁₁ reached −32.65 dB, "
+              "the deepest of four dips. The other dips were at 4.78 GHz, 9.23 GHz and 14.32 GHz. Fig. 5 shows "
+              "the final layout and trace, and Table 2 records the settings we used.")
+    two_images(doc, media / "mid-006.png", media / "mid-007.png", width1=1.5, width2=4.1)
+    seq_caption(doc, "Fig.", 5, "Final single-port geometry and S₁₁ from the submitted CST results.")
+    seq_caption(doc, "Table", 2, "Final dimensions of the single antenna.", above=True)
     table(doc, ["Feature", "Dimension (mm)"], [
         ["FR-4 board (length × width × thickness)", "50 × 50 × 1.6"],
         ["Patch circumradius, R", "15"],
@@ -198,51 +227,40 @@ def single_antenna(doc: DocxDocument, media: Path) -> None:
         ["Copper thickness", "0.035"],
     ], [4.1, 1.8], size=11)
 
-    heading(doc, "Ground Edge and Patch Radius", level=2, page_break=True)
-    paragraph(doc, "We swept the ground edge from −20 to −7 mm at R = 15 mm (Fig. 2a). "
-              "The patch-to-ground gap fell from 13.73 to 0.73 mm. The −7 mm setting gave the best wideband match.")
-    paragraph(doc, "Next we kept the edge at −7 mm and varied the radius from 4 to 15 mm (Fig. 2b). "
-              "At 15 mm the resonance dips joined into one broad matched band.")
-    for panel, number in [("(a) Ground-edge sweep", 4), ("(b) Patch-radius sweep", 5)]:
-        para(doc, panel, size=10, align=CENTER, keep_next=True)
-        image(doc, media / f"mid-{number:03}.png", 5.9)
-    seq_caption(doc, "Fig.", 2, "CST reflection sweeps (submitted mid-semester, Figs. 3 and 4).")
-
-    heading(doc, "Final Input Match", level=2, page_break=True)
-    paragraph(doc, "In the final CST run, the bare antenna stayed below −10 dB between 2.16 and "
-              "15.73 GHz (151.7% fractional bandwidth). The deepest dip was −32.65 dB at 2.73 GHz (Fig. 3). "
-              "The final run used refined sweeps to remove numerical steps seen in the earlier plots.")
-    exhibit(doc, media / "mid-007.png", 5.9, 3,
-            "S₁₁ of the tuned antenna (submitted mid-semester, Fig. 5b).")
+    heading(doc, "7. Metasurface Design", level=2)
+    paragraph(doc, "The 6 × 5 array sat on 1.6 mm FR-4 with copper across its back. Each cell held two concentric rings. The inner radius ranged from 5 to 5.5 mm and the outer from 7 to 7.5 mm. "
+              "The ring traces are 0.5 mm wide and each split is 2 mm (Fig. 6).")
+    array = media / "mid-008.png"
+    two_images(doc, array, array, width1=1.05, width2=1.45, crop1=(172, 190, 340, 356))
+    seq_caption(doc, "Fig.", 6, "Submitted split-ring array and a detail of one cell.")
 
 
 def split_rings(doc: DocxDocument, media: Path) -> None:
-    chapter(doc, 3, False)
-    paragraph(doc, "We left 2 mm of air between the antenna and the copper-backed 1.6 mm FR-4 "
-              "board. Fig. 4 shows the 6 × 5 array and one cell in detail. Each cell has two rings with "
-              "radii of 5–5.5 mm and 7–7.5 mm, a 0.5 mm trace width and a 2 mm split.")
-    array = media / "mid-008.png"
-    two_images(doc, array, array, width1=1.75, width2=2.35, crop1=(172, 190, 340, 356))
-    seq_caption(doc, "Fig.", 4, "Double-ring cell (detail) and the full array (submitted mid-semester, Fig. 6).")
+    heading(doc, "8. Antenna with Metasurface Integration", level=2, page_break=True)
+    paragraph(doc, "The assembled CST model used a 2 mm air gap (Fig. 7). The loaded trace reached "
+              "−29.195 dB at 4.0155 GHz, with three intervals above the −10 dB line between about "
+              "3.0 and 5.6 GHz (Fig. 8). In a separate openEMS gap study, low-band matching was poor at 3.9 mm "
+              "and improved near 30 mm.")
+    exhibit(doc, media / "mid-009.png", 3.3, 7, "Submitted CST assembly with the 2 mm spacing.")
+    exhibit(doc, media / "mid-010.png", 5.9, 8, "Submitted reflection trace with the split-ring board.")
 
-    heading(doc, "Directivity and Input Match", level=2, page_break=True)
-    paragraph(doc, "Over 2–6 GHz in Fig. 5, the φ = 0° directivity peaks were "
-              "about 3.7 dBi near 4 GHz without the surface and 8.8 dBi at 5.9 GHz with it. "
-              "These peaks are at different frequencies.")
-    image(doc, media / "mid-011.png", 5.45)
-    exhibit(doc, media / "mid-012.png", 5.45, 5,
-            "Largest directivity in the φ = 0° cut. Bare antenna above, 2 mm stack below. The submitted plots use different scales.")
-    paragraph(doc, "The thin stack opened three mismatch intervals between about 3.0 and 5.6 GHz. "
-              "A separate openEMS gap study found poor low-band matching with a nearby copper backing "
-              "and better matching near a 30 mm separation.")
+    heading(doc, "9. Antenna with Metasurface Integration", level=2, page_break=True)
+    paragraph(doc, "Within the common 2–6 GHz window, the strongest directivity in the φ = 0° cut "
+              "was about 3.7 dBi near 4 GHz for the bare antenna. With the rings it peaked at about "
+              "8.8 dBi near 5.9 GHz. Fig. 9 retains the original scales so the two peak frequencies "
+              "can be seen separately.")
+    image(doc, media / "mid-011.png", 5.9)
+    exhibit(doc, media / "mid-012.png", 5.9, 9,
+            "CST cut directivity for the bare antenna (top) and split-ring stack (bottom).")
 
 
 def mimo(doc: DocxDocument, media: Path) -> None:
-    chapter(doc, 4)
+    chapter(doc, 7)
+    heading(doc, "Two-Port Design", level=2)
     paragraph(doc, "We moved to two parallel CPW-fed decagons with a circumradius of 13 mm on a "
               "100 × 50 mm FR-4 board. The feeds are about 50 mm apart. They enter from the "
-              "same edge and the ground between them is shared. Fig. 6 shows the assembled model.")
-    exhibit(doc, media / "image9.png", 5.7, 6,
+              "same edge and the ground between them is shared. Fig. 10 shows the assembled model.")
+    exhibit(doc, media / "image9.png", 5.7, 10,
             "Two-port CST model viewed from the rectangular-patch side.")
     paragraph(doc, "We patterned the second FR-4 board with 11 × 10 copper rectangles, about "
               "8.1 mm long and 4.1 mm wide. Both boards are 1.6 mm thick, with a 3.4 mm air gap and the "
@@ -253,80 +271,112 @@ def mimo(doc: DocxDocument, media: Path) -> None:
     heading(doc, "Matching at the Two Ports", level=2, page_break=True)
     paragraph(doc, "We applied the −10 dB criterion to both ports together. Without the sheet, "
               "the matched band started at 1.80 GHz and continued to the end of the simulation "
-              "at 15 GHz. Fig. 7 shows that the patch array extends the low end to 1.74 GHz, "
+              "at 15 GHz. Fig. 11 shows that the patch array extends the low end to 1.74 GHz, "
               "with a small break from 5.47 to 5.76 GHz.")
-    exhibit(doc, media / "image12.png", 5.9, 7,
+    exhibit(doc, media / "image12.png", 5.9, 11,
             "Reflection at port 1 (top) and port 2 (bottom) in the two configurations.")
     paragraph(doc, "Within the break, the curves reach −9.7 dB at port 1 and −9.5 dB at port 2. "
               "15 GHz is the end of the sweep, so the upper matching edge remains open.")
 
     heading(doc, "Isolation and Correlation", level=2, page_break=True)
-    paragraph(doc, "The coupling curves cross over in Fig. 8. The patch board increases the "
+    paragraph(doc, "The coupling curves cross over in Fig. 12. The patch board increases the "
               "strongest coupling near the lower band edge. Above 4.5 GHz the isolation stays at or above 16.3 dB "
               "with the patch board and 13.3 dB with the board removed. The improvement does not extend to the "
               "minimum isolation between 3.1 and 4.5 GHz.")
-    exhibit(doc, media / "image13.png", 5.9, 8, "Transmission from port 1 to port 2 with the patch board on and off.")
+    exhibit(doc, media / "image13.png", 5.1, 12, "Transmission from port 1 to port 2 with the patch board on and off.")
     paragraph(doc, "We estimated the envelope correlation coefficient (ECC) from complex "
-              "S-parameters [10]. Both curves in Fig. 9 peak near the lower edge. Loss in FR-4 "
-              "can make the S-parameter estimate optimistic, so we still need a far-field check [11].")
-    exhibit(doc, media / "image14.png", 5.9, 9, "S-parameter estimate of ECC over the matched frequencies.")
+              "S-parameters [10]. Both curves in Fig. 13 peak near the lower edge. We used this estimate as a first check of diversity [11].")
+    exhibit(doc, media / "image14.png", 5.1, 13, "S-parameter estimate of ECC over the matched frequencies.")
 
-    heading(doc, "With and Without the Patch Board", level=2, page_break=True)
-    paragraph(doc, "Table 2 brings the matching and coupling results together. The patch array "
-              "improves isolation over much of the band where both ports are matched. The two "
-              "configurations give similar ECC estimates.")
-    seq_caption(doc, "Table", 2, "Comparison using the latest two-port manuscript [13].", above=True)
-    table(doc, ["Quantity", "Without patch board", "With patch board"], [
-        ["Common matched band (GHz)", "1.80–15", "1.74–5.47 and 5.76–15"],
-        ["Strongest low-band S₂₁ (dB)", "−7.7", "−6.7"],
-        ["Minimum isolation above 4.5 GHz", "13.3 dB", "16.3 dB"],
-        ["Matched frequencies with isolation ≥ 20 dB", "4%", "57%"],
-        ["Peak ECC in the matched range", "0.037", "0.040"],
-        ["Realised gain", "Pending evaluation", "Pending evaluation"],
-    ], [2.8, 1.45, 1.65], size=10.5)
-    paragraph(doc, "At 8 GHz, the strongest lobe of port 1 in the φ = 90° cut rises from 2.77 "
-              "to 4.19 dBi, while the value along θ = 0° drops. In the plane of the boards, the maximum falls from 5.3 to 3.2 dBi. "
-              "These are directivity values. We still need to evaluate realised gain and efficiency.")
+    heading(doc, "Radiation", level=2)
+    paragraph(doc, "At 8 GHz in the φ = 90° cut, the strongest lobe of port 1 grew from 2.77 to "
+              "4.19 dBi and narrowed from 57.0° to 42.5°. It moved from 52° to 39°. Along θ = 0°, the patched port gave about −5.6 dBi "
+              "compared with −2.59 dBi for the bare board. The board-plane maximum at "
+              "8 GHz fell from 5.3 to 3.2 dBi [13].")
 
 
 def body(doc: DocxDocument, media: Path) -> None:
     chapter(doc, 0, False)
-    paragraph(doc, "Putting two wideband monopoles on the same board can save space, but the ports "
-              "can couple strongly. A nearby patterned sheet also changes how a monopole radiates "
-              "and can upset its input match. We wanted to see how much these effects varied with "
-              "frequency before settling on a design.")
-    paragraph(doc, "We tuned a single CPW-fed decagon to cover the 3.1–10.6 GHz ultra-wideband "
-              "(UWB) range [1]. We then looked at its radiation with a split-ring surface and "
-              "ran a separate comparison of a two-port board with and without a rectangular-patch "
-              "array. For the two-port study, we followed the matching and diversity measures "
-              "used for printed MIMO antennas [2].")
+    heading(doc, "Background and Motivation", level=2)
+    paragraph(doc, "A printed monopole can cover a wide band, but its radiation spreads across both "
+              "sides of the board. A patterned layer can redirect some of that radiation. "
+              "Putting several antennas on a board also brings the feeds close enough to interact. "
+              "We used port matching, isolation and correlation to track that interaction [2].")
+    heading(doc, "Problem Statement and Objectives", level=2)
+    paragraph(doc, "Table 1 tracks the objectives from mid-semester, including the UWB target of 3.1–10.6 GHz [1].")
+    seq_caption(doc, "Table", 1, "Objectives and what we achieved.", above=True)
+    table(doc, ["Mid-semester objective", "What we achieved", "Status"], [
+        ["Tune a CPW decagon for S₁₁ below −10 dB from 2.1 to 15 GHz.",
+         "2.16–15.73 GHz at −10 dB (151.7% fractional bandwidth). The lower edge is 0.06 GHz above target.", "Partly"],
+        ["Model an SRR unit cell and establish in-phase AMC reflection near resonance.",
+         "Modelled the double-ring cells in a 6 × 5 array. The reflection phase needs a separate check.", "Partly"],
+        ["Fit the 6 × 5 reflector across a thin 3.9 mm gap and raise forward gain while keeping the match.",
+         "Used a 2 mm gap. Cut directivity peaks rose from about 3.7 to 8.8 dBi. Loaded matching had breaks.", "Partly"],
+        ["Build a four-port orthogonal MIMO layout with high isolation and low ECC.",
+         "Simulated a parallel two-port board. Minimum isolation above 4.5 GHz reached 16.3 dB. Peak estimated ECC was 0.040.", "Partly"],
+        ["Fabricate FR-4 prototypes and verify matching, isolation and radiation.",
+         "Completed CST comparisons for one-port and two-port designs. Prototype measurements are pending.", "Next step"],
+    ], [2.0, 3.17, .73], size=10.5)
+
     chapter(doc, 1, False)
-    paragraph(doc, "Ray [3] relates the low band edge of a printed monopole to its size and "
-              "feed gap. That guided our first tuning runs. In multiport arrays, Yin et al. [4] "
-              "and Wu et al. [5] used perpendicular elements to reduce coupling.")
-    paragraph(doc, "Sievenpiper et al. [6] showed how a patterned surface can change the phase "
-              "of a reflected field. Sen et al. [7] applied split rings behind a wideband monopole, "
-              "and Hasan et al. [8] used a backed split-ring surface to improve radiation from "
-              "a multiport array.")
-    paragraph(doc, "These studies led us to a different comparison. We kept the two feeds parallel "
-              "on a shared ground and removed only the unbacked patch board between runs. This "
-              "let us see where the added board helped the isolation and where it hurt it.")
+    paragraph(doc, "Ray [3] links the lower matched frequency to the radiator dimensions and feed "
+              "clearance. That gave us a starting point for the two sweeps. Yin et al. [4] and Wu et al. [5] "
+              "used orthogonal elements to limit coupling in printed multiport layouts.")
+    paragraph(doc, "Sievenpiper et al. [6] used a patterned surface to change reflection phase. "
+              "Sen et al. [7] used split rings with a wideband monopole. Hasan et al. [8] reported "
+              "simulated realised gain rising from 5.4 to 8.3 dBi with backed rings across a 12 mm air gap.")
+    heading(doc, "Research Gap", level=2)
+    paragraph(doc, "The literature we reviewed at mid-semester generally left more space behind the "
+              "monopole than our 2 mm CST stack. We wanted to see how much a thin assembly could "
+              "redirect radiation and what that would do to the input match. In Phase II we asked "
+              "how much a separate patch board could change coupling between parallel feeds.")
     single_antenna(doc, media)
     split_rings(doc, media)
-    mimo(doc, media)
+
+    chapter(doc, 3)
+    paragraph(doc, "By the mid-semester review we had tuned the bare antenna and run the loaded "
+              "comparison. The 13.57 GHz bare span gave 151.7% fractional bandwidth against "
+              "the 109% target.")
+    chapter(doc, 4, False)
+    paragraph(doc, "The coarse sweeps showed steps around 4.0 and 6.2 GHz. We refined the mesh "
+              "for the later runs. The close reflector also changed the feed impedance, so we revisited "
+              "the ground edge. Cell runs with Floquet ports helped us keep the full-array runs manageable.")
     chapter(doc, 5, False)
-    paragraph(doc, "Paper 1 was accepted for publication [12]. It covers a tri-band octagonal "
-              "monopole paired with a square-patch surface. Paper 2 is our draft on the "
-              "parallel decagonal pair and the rectangular patch board [13].")
+    paragraph(doc, "At the review we proposed moving to orthogonal elements and then making "
+              "prototypes. For Phase II we first tested two parallel elements on a shared ground "
+              "and switched from backed rings to an unbacked rectangular-patch board.")
     chapter(doc, 6, False)
-    paragraph(doc, "We got a continuous wide match from the tuned single antenna. The split-ring "
-              "stack made the peak in the selected radiation cut stronger, with a cost in matching. "
-              "On the two-port board the patch array helped higher-frequency isolation. The "
-              "coupling near the lower edge remains the main issue.")
-    paragraph(doc, "Next we would try a low-band decoupling change and a run with an unpatterned "
-              "FR-4 sheet to isolate the effect of the copper patches. We also want to compare "
-              "full radiation patterns, realised gain and far-field ECC, then build prototypes "
-              "and measure the port responses and radiation.")
+    paragraph(doc, "The review set out a thin reflector and a multiport design with isolation and correlation checks. "
+              "It also proposed a metal-plate benchmark at equal spacing. "
+              "The next section gives the results of the two-port study.")
+
+    mimo(doc, media)
+    chapter(doc, 8)
+    paragraph(doc, "Paper 1 was accepted [12]. It pairs an octagonal tri-band radiator with a square-patch "
+              "array arranged 4 × 4. Paper 2 is our draft on the parallel decagonal pair [13].")
+    chapter(doc, 9, False)
+    seq_caption(doc, "Table", 3, "Main simulated results and publication status.", above=True)
+    table(doc, ["Quantity", "Result"], [
+        ["Bare monopole, −10 dB match", "2.16–15.73 GHz, 13.57 GHz span, 151.7% fractional bandwidth"],
+        ["Deepest bare monopole S₁₁", "−32.65 dB at 2.73 GHz"],
+        ["Split-ring peak directivity (φ = 0°, 2–6 GHz)", "About 3.7 → 8.8 dBi, at different frequencies"],
+        ["Both ports matched", "Bare 1.80–15 GHz. Patched 1.74–5.47 GHz, then 5.76 GHz to the 15 GHz sweep endpoint."],
+        ["Minimum isolation above 4.5 GHz", "13.3 → 16.3 dB"],
+        ["Jointly matched frequencies with ≥20 dB isolation", "4% → 57%"],
+        ["Peak estimated ECC", "0.037 → 0.040 overall. 0.0077 → 0.0065 in 3.1–10.6 GHz."],
+        ["Port 1 at 8 GHz (φ = 90°)", "Peak 2.77 → 4.19 dBi. Half-power width 57.0° → 42.5°."],
+        ["Publications", "Paper 1 accepted. Paper 2 drafted."],
+    ], [2.4, 3.5], size=10)
+    chapter(doc, 10, False)
+    paragraph(doc, "We achieved 151.7% fractional bandwidth with the bare monopole and reached "
+              "about 8.8 dBi peak cut directivity with the split rings. The two-port patch board "
+              "raised the minimum isolation above 4.5 GHz to 16.3 dB. Our strongest isolation "
+              "result was the increase from 4% to 57% of jointly matched frequencies at or above 20 dB.")
+    chapter(doc, 11, False)
+    paragraph(doc, "Next we would reduce the low-band coupling (peak S₂₁ moved from −7.7 to −6.7 dB) "
+              "and close the loaded match gaps. We would test a blank FR-4 control and a same-gap metal "
+              "plate for the split rings. Finally we would build prototypes and check efficiency, realised "
+              "gain, and far-field ECC, since FR-4 loss can bias the S-parameter estimate.")
 
 
 def bibliography(doc: DocxDocument) -> None:
@@ -339,7 +389,7 @@ def bibliography(doc: DocxDocument) -> None:
     ordered = [entries[key] for key in (2, 1, 4, 5, 6, 10, 11, 12, 20, 21, 24, 19)]
     ordered.append("C. Boro, N. Baishya, A. Dam, Sanjana, S. Bhattacharya, and U. Chakraborty, "
                    "“" + paper.paragraphs[0].text.strip() + ",” manuscript in preparation.")
-    chapter(doc, 7)
+    chapter(doc, 12)
     for n, entry in enumerate(ordered, 1):
         p = para(doc, f"[{n}]\t{entry}", size=10.5, space_after=5)
         p.paragraph_format.left_indent = Inches(0.35)
@@ -357,8 +407,8 @@ def build(work: Path) -> None:
 
     doc = Document(TEMPLATE)
     doc.element.body.clear_content()
-    for name in ("Heading 1", "Heading 2"):
-        doc.styles[name].font.color.rgb = RGBColor(0, 0, 0)
+    doc.styles["Heading 1"].font.color.rgb = RGBColor.from_string("365F91")
+    doc.styles["Heading 2"].font.color.rgb = RGBColor.from_string("4F81BD")
     section = doc.sections[0]
     section.page_width, section.page_height = Inches(8.5), Inches(11)
     section.left_margin = section.right_margin = Inches(1.25)

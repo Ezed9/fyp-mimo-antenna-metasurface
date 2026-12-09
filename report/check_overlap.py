@@ -30,7 +30,14 @@ FIXED = re.compile(
     r"|Bachelor of Technology in Electronics and Communication Engineering",
     re.IGNORECASE,
 )
-HEADING = re.compile(r"^[1-7]\. [A-Z]")
+CHAPTERS = {
+    "Introduction", "Literature Review", "Methodology / Proposed Work",
+    "Work Done Till Mid-Semester", "Challenges Encountered and Addressed",
+    "Work Plan for Next Phase", "Expected Outcomes",
+    "Phase II: Two-Port MIMO with Metasurface", "Publications",
+    "Summary of Results", "Conclusion", "Future Work",
+}
+METHOD_HEADING = re.compile(r"^[1-9]\. [A-Z]")
 CAPTION = re.compile(r"^(?:Fig\.|Table) \d+\.")
 WORDS = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
 
@@ -89,13 +96,13 @@ def prose(paragraphs: Iterable[str]) -> Iterator[tuple[str, str]]:
         text = paragraph.strip()
         if text == "TABLE OF CONTENTS":
             in_contents = True
-        if HEADING.match(text) and text.isupper():
+        if text in CHAPTERS:
             chapter = text
             in_contents = False
             continue
-        if text == "REFERENCES":
+        if text == "References":
             break
-        if text and not in_contents and not CAPTION.match(text):
+        if text and not in_contents and not CAPTION.match(text) and not METHOD_HEADING.match(text):
             yield chapter, text
 
 
@@ -134,7 +141,7 @@ def build_check() -> str:
         "Percentages use distinct eligible eight-word sequences in the report as the denominator. "
         "The check folds case and disregards punctuation. It compares sequences within individual "
         "report paragraphs against locally extracted source text. The bibliography, contents, "
-        "captions, names and specified fixed terms are exempt. Images are outside the text check.", "",
+        "retained numbered methodology headings, captions, names and specified fixed terms are exempt. Images are outside the text check.", "",
         "| Source | Shared sequences | Eligible report sequences | Overlap |",
         "| --- | ---: | ---: | ---: |",
     ]
@@ -151,7 +158,7 @@ def build_check() -> str:
     if examples:
         lines.extend(["", "### Shared text to review", "", *examples])
 
-    references_start = paragraphs.index("REFERENCES")
+    references_start = paragraphs.index("References")
     text = "\n".join(paragraphs[:references_start])
     lines.extend(["", "## Word and phrase counts", "",
                   "Counts cover report text, including captions and tables. Bibliographic entries are exempt.", "",
