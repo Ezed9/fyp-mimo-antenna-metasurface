@@ -82,13 +82,7 @@ The simulated matched intervals overlap these example bands. For UWB links and r
 
 Band examples: 3GPP TS 38.104, FCC 23-86, Qorvo DWM3000, the Bluetooth Core Physical Layer Specification, and published 2–4 GHz imaging and 2.4 GHz wearable experiments.
 
-## 16. Two papers from the project
-
-Our first paper, on a tri-band octagonal monopole and a square-patch surface, was accepted.
-
-We drafted the second paper around the parallel decagonal pair and its rectangular-patch board.
-
-## 17. Next steps
+## 16. Next steps
 
 We reached 151.7 percent fractional bandwidth and raised the minimum isolation above 4.5 gigahertz by 3 decibels.
 

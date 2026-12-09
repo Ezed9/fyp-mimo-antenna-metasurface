@@ -43,11 +43,10 @@ CHAPTERS = [
     (1, "Work Plan for Next Phase", 7),
     (1, "Expected Outcomes", 7),
     (1, "Phase II: Two-Port MIMO with Metasurface", 8),
-    (1, "Publications", 11),
-    (1, "Summary of Results", 11),
-    (1, "Conclusion", 11),
-    (1, "Future Work", 11),
-    (1, "References", 12),
+    (1, "Summary of Results", 12),
+    (1, "Conclusion", 12),
+    (1, "Future Work", 12),
+    (1, "References", 13),
 ]
 
 
@@ -151,7 +150,7 @@ def front_matter(doc: DocxDocument, logo: Path) -> None:
     paragraph(doc, "We thank Dr. Ujjal Chakraborty for guiding us through the project. His questions during "
               "the reviews helped us decide which simulation results needed a closer look.")
     paragraph(doc, "We thank Mr. Sovan Bhattacharya for working through the CST models with us and "
-              "helping us prepare the papers. We are grateful to the ECE department for the facilities "
+              "helping us read the simulation results. We are grateful to the ECE department for the facilities "
               "and to the review panels for their feedback. We also thank our families and friends for "
               "supporting us through both semesters.")
     para(doc, ", ".join(name for name, _ in STUDENTS), size=11, align=WD_ALIGN_PARAGRAPH.RIGHT)
@@ -264,14 +263,15 @@ def mimo(doc: DocxDocument, media: Path) -> None:
               "100 × 50 mm FR-4 board. This part of the work is still in progress, so the results in this "
               "chapter come from our current CST model and may change as we refine it. The feeds are about 50 mm apart. They enter from the "
               "same edge and the ground between them is shared. Fig. 10 shows the assembled model.")
-    exhibit(doc, media / "image9.png", 5.7, 10,
-            "Two-port CST model viewed from the rectangular-patch side.")
+    image(doc, media / "image9.png", 5.0)
+    exhibit(doc, ROOT / "report/figures/mimo_stackup.png", 5.0, 10,
+            "Two-port model: (top) CST view from the patch side, (bottom) side view with the metasurface in front of the antenna.")
     paragraph(doc, "We patterned the second FR-4 board with 11 × 10 copper rectangles, about "
               "8.1 mm long and 4.1 mm wide. Both boards are 1.6 mm thick, with a 3.4 mm air gap and the "
               "patches facing away from the antenna. Both rear faces are bare. The open gaps between patches give the sheet "
               "a capacitive response when the cells are electrically small [9]. We ran the same "
               "CST frequency-domain setup with the sheet in place and with its board removed.")
-    paragraph(doc, "Fig. 11 gives the dimensions of the antenna board and the patch board, taken from Table I of our paper 2 draft.")
+    paragraph(doc, "Fig. 11 gives the dimensions of the antenna board and the patch board, taken from our current CST model.")
     image(doc, ROOT / "report/figures/mimo_geometry_dims.png", 5.6)
     exhibit(doc, ROOT / "report/figures/metasurface_dims.png", 5.6, 11,
             "Dimensions of (top) the two-port antenna and (bottom) the rectangular-patch metasurface.")
@@ -359,11 +359,8 @@ def body(doc: DocxDocument, media: Path) -> None:
               "The next section gives the results of the two-port study.")
 
     mimo(doc, media)
-    chapter(doc, 8)
-    paragraph(doc, "Paper 1 was accepted. It pairs an octagonal tri-band radiator with a square-patch "
-              "array arranged 4 × 4. Paper 2 is our draft on the parallel decagonal pair.")
-    chapter(doc, 9, False)
-    seq_caption(doc, "Table", 3, "Main simulated results and publication status.", above=True)
+    chapter(doc, 8, False)
+    seq_caption(doc, "Table", 3, "Main simulated results.", above=True)
     table(doc, ["Quantity", "Result"], [
         ["Bare monopole, −10 dB match", "2.16–15.73 GHz, 13.57 GHz span, 151.7% fractional bandwidth"],
         ["Deepest bare monopole S₁₁", "−32.65 dB at 2.73 GHz"],
@@ -373,15 +370,14 @@ def body(doc: DocxDocument, media: Path) -> None:
         ["Jointly matched frequencies with ≥20 dB isolation", "4% → 57%"],
         ["Peak estimated ECC", "0.037 → 0.040 overall. 0.0077 → 0.0065 in 3.1–10.6 GHz."],
         ["Port 1 at 8 GHz (φ = 90°)", "Peak 2.77 → 4.19 dBi. Half-power width 57.0° → 42.5°."],
-        ["Publications", "Paper 1 accepted. Paper 2 drafted."],
     ], [2.4, 3.5], size=10)
-    chapter(doc, 10, False)
+    chapter(doc, 9, False)
     paragraph(doc, "We achieved 151.7% fractional bandwidth with the bare monopole and reached "
               "about 8.8 dBi peak cut directivity with the split rings. The two-port patch board "
               "raised the minimum isolation above 4.5 GHz to 16.3 dB. Our strongest isolation "
               "result was the increase from 4% to 57% of jointly matched frequencies at or above 20 dB. "
               "The two-port work is still in progress, and these are results from our current model.")
-    chapter(doc, 11, False)
+    chapter(doc, 10, False)
     paragraph(doc, "We are continuing the two-port MIMO work (steps 8 to 10 in Fig. 1). Next we will reduce the low-band coupling (peak S₂₁ moved from −7.7 to −6.7 dB) "
               "and close the loaded match gaps. We will also test a blank FR-4 control and a same-gap metal "
               "plate for the split rings. After that we will build prototypes and check efficiency, realised "
@@ -396,7 +392,7 @@ def bibliography(doc: DocxDocument) -> None:
         if match:
             entries[int(match[1])] = match[2]
     ordered = [entries[key] for key in (2, 1, 4, 5, 6, 10, 11, 12, 20, 21, 24)]
-    chapter(doc, 12)
+    chapter(doc, 11)
     for n, entry in enumerate(ordered, 1):
         p = para(doc, f"[{n}]\t{entry}", size=10.5, space_after=5)
         p.paragraph_format.left_indent = Inches(0.35)

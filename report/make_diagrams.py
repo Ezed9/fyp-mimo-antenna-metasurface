@@ -190,6 +190,49 @@ def gap_phase() -> Path:
     return out
 
 
+
+def mimo_stackup() -> Path:
+    """Side view of the two-port antenna with the patch metasurface in front of it (schematic, not to scale)."""
+    fig, ax = plt.subplots(figsize=(6.0, 2.9))
+    x0, wd = 0.0, 6.0
+    ya, ta = 0.75, 0.22         # antenna substrate (bottom)
+    ym, tm = 2.0, 0.22          # metasurface substrate (in front, +z)
+    ax.add_patch(Rectangle((x0, ya), wd, ta, fc=FR4, ec=INK, lw=0.6))
+    for xc in (1.5, 4.5):       # two CPW-fed monopoles on the top face
+        ax.add_patch(Rectangle((xc - 0.6, ya + ta), 1.2, 0.06, fc=COPPER, ec=INK, lw=0.5))
+    ax.add_patch(Rectangle((x0, ym), wd, tm, fc=FR4, ec=INK, lw=0.6))
+    n = 11
+    cw = wd / n
+    for i in range(n):          # rectangular patches on the face away from the antenna
+        ax.add_patch(Rectangle((x0 + i * cw + 0.06 * cw, ym + tm), 0.88 * cw, 0.05, fc=COPPER, ec=INK, lw=0.4))
+    xd = x0 + wd + 0.25
+    ax.annotate("", (xd, ya + ta + 0.06), (xd, ym), arrowprops=dict(arrowstyle="<->", color=INK, lw=0.8))
+    ax.text(xd + 0.1, (ya + ta + ym) / 2, "air gap\n3.4 mm", va="center", fontsize=8.5)
+    for xc in (1.5, 4.5):
+        ax.add_patch(FancyArrowPatch((xc, ya + 0.36), (xc, ym + tm + 0.62), arrowstyle="-|>",
+                                     mutation_scale=10, lw=1.4, color=BLUE))
+    ax.add_patch(FancyArrowPatch((4.85, ym - 0.04), (4.85, ya + 0.42), arrowstyle="-|>",
+                                 mutation_scale=10, lw=1.2, color=ORANGE, ls="--"))
+    ax.add_patch(FancyArrowPatch((2.2, ya + 0.48), (3.8, ya + 0.48), arrowstyle="<|-|>",
+                                 mutation_scale=9, lw=1.1, color=MUTED))
+    lab = dict(fontsize=8.5, color=INK, va="center")
+    ax.text(1.6, ym + tm + 0.5, "wave passes\nthrough the patches", ha="left", **lab)
+    ax.text(4.95, (ya + ym) / 2 + 0.25, "part reflects\nback", ha="left", **lab)
+    ax.text(3.0, ya + 0.66, "port-to-port coupling", ha="center", fontsize=8, color=MUTED)
+    ax.text(x0 - 0.1, ym + tm / 2, "metasurface substrate", ha="right", **lab)
+    ax.text(x0 - 0.1, ym + tm + 0.2, "11 \u00d7 10 copper patches", ha="right", **lab)
+    ax.text(x0 - 0.1, ym - 0.2, "no copper on the back", ha="right", fontsize=8, color=MUTED, va="center")
+    ax.text(x0 - 0.1, ya + ta / 2, "antenna substrate", ha="right", **lab)
+    ax.text(x0 - 0.1, ya + ta + 0.2, "port 1 and port 2\nmonopoles (copper)", ha="right", **lab)
+    ax.text(x0 + wd, 0.3, "schematic, not to scale", ha="right", fontsize=7.5, color=MUTED, style="italic")
+    ax.set_xlim(-2.4, wd + 1.6)
+    ax.set_ylim(0.15, 3.25)
+    ax.axis("off")
+    out = ROOT / "report" / "figures" / "mimo_stackup.png"
+    fig.savefig(out)
+    plt.close(fig)
+    return out
+
 if __name__ == "__main__":
     FIGS.mkdir(exist_ok=True)
     for path in (design_flow(), stackup(), gap_phase()):

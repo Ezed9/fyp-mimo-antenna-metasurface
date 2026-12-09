@@ -205,7 +205,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     <section class="slide long-title">
       <header><span>TWO-PORT MIMO / S₁₁ AND S₂₂ <em class="wip">IN PROGRESS</em></span><span>09</span></header>
       <h2>Both ports start matching at 1.74 GHz</h2>
-      <div class="result"><figure><img src="assets/plots/mimo_reflection.png" alt="Paper 2 reflection plots for both ports, with and without the metasurface"></figure>
+      <div class="result"><figure><img src="assets/plots/mimo_reflection.png" alt="CST reflection plots for both ports, with and without the metasurface"></figure>
         <div class="callout"><strong>1.80 → 1.74 GHz</strong><p>Lower matched edge, bare → with patches.</p><p class="detail">Loaded match: 1.74–5.47 and 5.76–15 GHz. The sweep ends at 15 GHz.</p></div>
       </div>
       <div class="ruler" data-band="1.74:5.47,5.76:15"></div>
@@ -217,7 +217,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     <section class="slide long-title">
       <header><span>TWO-PORT MIMO / S₂₁ <em class="wip">IN PROGRESS</em></span><span>10</span></header>
       <h2>Minimum isolation up 3 dB above 4.5 GHz</h2>
-      <div class="result"><figure><img src="assets/plots/mimo_coupling.png" alt="Paper 2 plot of S21 with and without the metasurface"></figure>
+      <div class="result"><figure><img src="assets/plots/mimo_coupling.png" alt="CST plot of S21 with and without the metasurface"></figure>
         <div class="callout"><strong>4% → 57%</strong><p>Share of jointly matched frequencies with at least 20 dB isolation.</p><p class="detail">Above 4.5 GHz: 13.3 → 16.3 dB minimum isolation.</p></div>
       </div>
       <div class="ruler" data-band="4.5:15"></div>
@@ -229,7 +229,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     <section class="slide long-title">
       <header><span>TWO-PORT MIMO / ECC <em class="wip">IN PROGRESS</em></span><span>11</span></header>
       <h2>ECC below 0.01 at 98% of matched points</h2>
-      <div class="result"><figure><img src="assets/plots/mimo_correlation.png" alt="Paper 2 plot of S-parameter ECC with and without patches"></figure>
+      <div class="result"><figure><img src="assets/plots/mimo_correlation.png" alt="CST plot of S-parameter ECC with and without patches"></figure>
         <div class="callout"><strong>0.0077 → 0.0065</strong><p>Peak estimated ECC in the 3.1–10.6 GHz region.</p><p class="detail">Across the full matched ranges: 0.037 bare and 0.040 with patches.</p></div>
       </div>
       <div class="ruler" data-band="1.74:5.47,5.76:15"></div>
@@ -241,7 +241,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     <section class="slide">
       <header><span>TWO-PORT MIMO / DIRECTIVITY <em class="wip">IN PROGRESS</em></span><span>12</span></header>
       <h2>Port 1 directivity: 2.77 → 4.19 dBi</h2>
-      <div class="result"><div class="pair"><figure><img src="assets/plots/mimo_polar_without.png" alt="Paper 2 port 1 radiation pattern without patches"><figcaption>Without patches</figcaption></figure><figure><img src="assets/plots/mimo_polar_with.png" alt="Paper 2 port 1 radiation pattern with patches"><figcaption>With patches</figcaption></figure></div>
+      <div class="result"><div class="pair"><figure><img src="assets/plots/mimo_polar_without.png" alt="CST port 1 radiation pattern without patches"><figcaption>Without patches</figcaption></figure><figure><img src="assets/plots/mimo_polar_with.png" alt="CST port 1 radiation pattern with patches"><figcaption>With patches</figcaption></figure></div>
         <div class="callout"><strong>57.0° → 42.5°</strong><p>Half-power beamwidth of the strongest lobe, bare → with patches.</p><p class="detail">Same 8 GHz, φ = 90° cut. The original radial scales differ.</p></div>
       </div>
       <div class="ruler" data-band=""></div>
@@ -278,7 +278,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
         <div class="tile"><span class="icon" aria-hidden="true">∿</span><strong>Low correlation</strong><p>Peak estimated ECC 0.037 bare and 0.040 with patches.</p></div>
         <div class="tile"><span class="icon" aria-hidden="true">▤</span><strong>Two ports on one board</strong><p>100 × 50 mm footprint on standard 1.6 mm FR-4.</p></div>
         <div class="tile"><span class="icon" aria-hidden="true">▱</span><strong>Unbacked patch layer</strong><p>1.6 mm FR-4 with no copper on the rear, across 3.4 mm of air.</p></div>
-      </div><p class="slide-note">Layout dimensions and simulated comparisons are from Paper 2.</p>
+      </div><p class="slide-note">Layout dimensions and results are from our current CST model.</p>
       <div class="ruler" data-band="1.74:5.47,5.76:15"></div>
       <div class="notes">
         The rectangular patch board lowered the match edge and improved higher-frequency isolation. It also strengthened the off-axis lobe we compared. Both versions kept the estimated ECC low. We used standard FR-4 for both boards.
@@ -303,22 +303,8 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
       </div>
     </section>
 
-    <section class="slide">
-      <header><span>PUBLICATIONS</span><span>16</span></header>
-      <h2>Two papers from the project</h2>
-      <div class="papers">
-      <article><small>PAPER 1 / ACCEPTED</small><strong>Tri-band octagonal<br>monopole</strong><span>4 × 4 square-patch metasurface</span></article>
-      <article><small>PAPER 2 / DRAFTED</small><strong>Wideband decagonal<br>MIMO</strong><span>Rectangular-patch metasurface</span></article>
-    </div>
-      <div class="ruler" data-band=""></div>
-      <div class="notes">
-        Our first paper, on a tri-band octagonal monopole and a square-patch surface, was accepted.
-        We drafted the second paper around the parallel decagonal pair and its rectangular-patch board.
-      </div>
-    </section>
-
-    <section class="slide">
-      <header><span>CONCLUSION / FUTURE WORK</span><span>17</span></header>
+        <section class="slide">
+      <header><span>CONCLUSION / FUTURE WORK</span><span>16</span></header>
       <h2>Next steps</h2>
       <p class="slide-note" style="margin:6px 0 28px">Steps 8 to 10, the two-port MIMO antenna with the patch metasurface, are still in progress. We are refining the design.</p>
       <div class="tiles">
