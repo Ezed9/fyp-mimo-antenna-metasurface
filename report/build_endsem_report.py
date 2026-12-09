@@ -266,11 +266,9 @@ def mimo(doc: DocxDocument, media: Path) -> None:
               "minimum isolation between 3.1 and 4.5 GHz.")
     exhibit(doc, media / "image13.png", 5.9, 8, "Transmission from port 1 to port 2 with the patch board on and off.")
     paragraph(doc, "We estimated the envelope correlation coefficient (ECC) from complex "
-              "S-parameters [10]. Both curves in Fig. 9 peak near the lower edge, at 0.037 without "
+              "S-parameters [10]. In both cases it peaks near the lower edge, at 0.037 without "
               "the board and 0.040 with it, far below the usual 0.5 limit. Loss in FR-4 "
               "can make the S-parameter estimate optimistic, so we still need a far-field check [11].")
-    exhibit(doc, REPORT / "figures_endsem/fig9_ecc.png", 5.9, 9,
-            "S-parameter estimate of ECC over the matched frequencies (grey band: ports not matched).")
 
     heading(doc, "With and Without the Patch Board", level=2, page_break=True)
     paragraph(doc, "Table 2 brings the matching and coupling results together. The patch array "

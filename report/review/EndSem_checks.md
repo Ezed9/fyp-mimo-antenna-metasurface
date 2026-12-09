@@ -8,17 +8,17 @@ Percentages use distinct eligible eight-word sequences in the report as the deno
 
 | Source | Shared sequences | Eligible report sequences | Overlap |
 | --- | ---: | ---: | ---: |
-| `paper2/Paper2_Decagonal_MIMO_PatchMetasurface.docx` | 0 | 1243 | 0.00% |
-| `paper2/Paper2_Decagonal_MIMO_PatchMetasurface.pdf` | 0 | 1243 | 0.00% |
-| `presentation/FYP_Presentation.pdf` | 0 | 1243 | 0.00% |
-| `presentation/SPEAKER_SCRIPT.pdf` | 0 | 1243 | 0.00% |
-| `presentation/endsem/EndSem_Presentation.pdf` | 3 | 1243 | 0.24% |
-| `report/Literature_Review.docx` | 0 | 1243 | 0.00% |
-| `report/MidSem_Report.docx` | 0 | 1243 | 0.00% |
-| `report/MidSem_Report.pdf` | 0 | 1243 | 0.00% |
-| `report/UG_Project_Report_Template.docx` | 0 | 1243 | 0.00% |
-| `report/endsem_inputs/EndSem_Report_long_53p.pdf` | 0 | 1243 | 0.00% |
-| `report/endsem_inputs/MidSem_Report_submitted.pdf` | 0 | 1243 | 0.00% |
+| `paper2/Paper2_Decagonal_MIMO_PatchMetasurface.docx` | 0 | 1242 | 0.00% |
+| `paper2/Paper2_Decagonal_MIMO_PatchMetasurface.pdf` | 0 | 1242 | 0.00% |
+| `presentation/FYP_Presentation.pdf` | 0 | 1242 | 0.00% |
+| `presentation/SPEAKER_SCRIPT.pdf` | 0 | 1242 | 0.00% |
+| `presentation/endsem/EndSem_Presentation.pdf` | 3 | 1242 | 0.24% |
+| `report/Literature_Review.docx` | 0 | 1242 | 0.00% |
+| `report/MidSem_Report.docx` | 0 | 1242 | 0.00% |
+| `report/MidSem_Report.pdf` | 0 | 1242 | 0.00% |
+| `report/UG_Project_Report_Template.docx` | 0 | 1242 | 0.00% |
+| `report/endsem_inputs/EndSem_Report_long_53p.pdf` | 0 | 1242 | 0.00% |
+| `report/endsem_inputs/MidSem_Report_submitted.pdf` | 0 | 1242 | 0.00% |
 
 ### Shared text to review
 
@@ -68,6 +68,6 @@ Counts use complete punctuated sentences in prose. Spread is the population stan
 | 2. LITERATURE AND GAP | 8 | 16.2 | 6.6 | 6–29 |
 | 3. SINGLE ANTENNA DESIGN | 11 | 15.9 | 5.1 | 8–24 |
 | 4. SPLIT-RING METASURFACE | 10 | 15.9 | 3.4 | 11–23 |
-| 5. TWO-PORT MIMO WITH METASURFACE | 25 | 16.6 | 6.4 | 6–28 |
+| 5. TWO-PORT MIMO WITH METASURFACE | 25 | 16.6 | 6.3 | 6–27 |
 | 6. PUBLICATIONS | 3 | 11.3 | 3.9 | 6–15 |
 | 7. CONCLUSION AND FUTURE WORK | 6 | 16.8 | 6.3 | 10–26 |
