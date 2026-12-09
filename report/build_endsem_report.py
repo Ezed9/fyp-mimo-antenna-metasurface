@@ -270,7 +270,7 @@ def mimo(doc: DocxDocument, media: Path) -> None:
               "the board and 0.040 with it, far below the usual 0.5 limit. Loss in FR-4 "
               "can make the S-parameter estimate optimistic, so we still need a far-field check [11].")
     exhibit(doc, REPORT / "figures_endsem/fig9_ecc.png", 5.9, 9,
-            "ECC from S-parameters where both ports are matched, with and without the patch board.")
+            "S-parameter estimate of ECC over the matched frequencies (grey band: ports not matched).")
 
     heading(doc, "With and Without the Patch Board", level=2, page_break=True)
     paragraph(doc, "Table 2 brings the matching and coupling results together. The patch array "
