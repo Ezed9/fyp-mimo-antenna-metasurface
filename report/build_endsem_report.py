@@ -266,15 +266,17 @@ def mimo(doc: DocxDocument, media: Path) -> None:
               "minimum isolation between 3.1 and 4.5 GHz.")
     exhibit(doc, media / "image13.png", 5.9, 8, "Transmission from port 1 to port 2 with the patch board on and off.")
     paragraph(doc, "We estimated the envelope correlation coefficient (ECC) from complex "
-              "S-parameters [10]. Both curves in Fig. 9 peak near the lower edge. Loss in FR-4 "
+              "S-parameters [10]. Both curves in Fig. 9 peak near the lower edge, at 0.037 without "
+              "the board and 0.040 with it, far below the usual 0.5 limit. Loss in FR-4 "
               "can make the S-parameter estimate optimistic, so we still need a far-field check [11].")
-    exhibit(doc, media / "image14.png", 5.9, 9, "S-parameter estimate of ECC over the matched frequencies.")
+    exhibit(doc, REPORT / "figures_endsem/fig9_ecc.png", 5.9, 9,
+            "ECC from S-parameters where both ports are matched, with and without the patch board.")
 
     heading(doc, "With and Without the Patch Board", level=2, page_break=True)
     paragraph(doc, "Table 2 brings the matching and coupling results together. The patch array "
               "improves isolation over much of the band where both ports are matched. The two "
               "configurations give similar ECC estimates.")
-    seq_caption(doc, "Table", 2, "Comparison using the latest two-port manuscript [13].", above=True)
+    seq_caption(doc, "Table", 2, "Two-port results with and without the patch board.", above=True)
     table(doc, ["Quantity", "Without patch board", "With patch board"], [
         ["Common matched band (GHz)", "1.80–15", "1.74–5.47 and 5.76–15"],
         ["Strongest low-band S₂₁ (dB)", "−7.7", "−6.7"],
@@ -284,8 +286,8 @@ def mimo(doc: DocxDocument, media: Path) -> None:
         ["Realised gain", "Pending evaluation", "Pending evaluation"],
     ], [2.8, 1.45, 1.65], size=10.5)
     paragraph(doc, "At 8 GHz, the strongest lobe of port 1 in the φ = 90° cut rises from 2.77 "
-              "to 4.19 dBi in directivity. The current manuscript calls for evaluating realised "
-              "gain and efficiency in both configurations. We therefore leave the gain comparison open.")
+              "to 4.19 dBi in directivity. We have not yet evaluated realised gain and efficiency "
+              "in both configurations, so we leave the gain comparison open.")
 
 
 def body(doc: DocxDocument, media: Path) -> None:
@@ -314,9 +316,9 @@ def body(doc: DocxDocument, media: Path) -> None:
     split_rings(doc)
     mimo(doc, media)
     chapter(doc, 5, False)
-    paragraph(doc, "Paper 1 was accepted for publication [12]. It covers a tri-band octagonal "
+    paragraph(doc, "Paper 1 was accepted for publication. It covers a tri-band octagonal "
               "monopole paired with a square-patch surface. Paper 2 is our draft on the "
-              "parallel decagonal pair and the rectangular patch board [13].")
+              "parallel decagonal pair and the rectangular patch board.")
     chapter(doc, 6, False)
     paragraph(doc, "We got a continuous wide match from the tuned single antenna. The split-ring "
               "stack made the peak in the selected radiation cut stronger, with a cost in matching. "
@@ -335,9 +337,7 @@ def bibliography(doc: DocxDocument) -> None:
         match = re.fullmatch(r"\[(\d+)\]\s*(.+)", p.text.strip())
         if match:
             entries[int(match[1])] = match[2]
-    ordered = [entries[key] for key in (2, 1, 4, 5, 6, 10, 11, 12, 20, 21, 24, 19)]
-    ordered.append("C. Boro, N. Baishya, A. Dam, Sanjana, S. Bhattacharya, and U. Chakraborty, "
-                   "“" + paper.paragraphs[0].text.strip() + ",” manuscript in preparation.")
+    ordered = [entries[key] for key in (2, 1, 4, 5, 6, 10, 11, 12, 20, 21, 24)]
     chapter(doc, 7)
     for n, entry in enumerate(ordered, 1):
         p = para(doc, f"[{n}]\t{entry}", size=10.5, space_after=5)
