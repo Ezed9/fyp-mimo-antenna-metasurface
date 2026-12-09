@@ -213,8 +213,8 @@ def single_antenna(doc: DocxDocument, media: Path) -> None:
     paragraph(doc, "The bare antenna met the −10 dB limit from 2.16 to 15.73 GHz. At 2.73 GHz S₁₁ reached −32.65 dB, "
               "the deepest of four dips. The other dips were at 4.78 GHz, 9.23 GHz and 14.32 GHz. Fig. 5 shows "
               "the final layout and trace, and Table 2 records the settings we used.")
-    two_images(doc, media / "mid-006.png", media / "mid-007.png", width1=1.5, width2=4.1)
-    seq_caption(doc, "Fig.", 5, "Final single-port geometry and S₁₁ from the submitted CST results.")
+    two_images(doc, ROOT / "report/figures/single_geometry_dims.png", media / "mid-007.png", width1=2.4, width2=3.35)
+    seq_caption(doc, "Fig.", 5, "Final single-port antenna with its dimensions and the CST S₁₁ result.")
     seq_caption(doc, "Table", 2, "Final dimensions of the single antenna.", above=True)
     table(doc, ["Feature", "Dimension (mm)"], [
         ["FR-4 board (length × width × thickness)", "50 × 50 × 1.6"],
@@ -267,32 +267,36 @@ def mimo(doc: DocxDocument, media: Path) -> None:
               "patches facing away from the antenna. Both rear faces are bare. The open gaps between patches give the sheet "
               "a capacitive response when the cells are electrically small [9]. We ran the same "
               "CST frequency-domain setup with the sheet in place and with its board removed.")
+    paragraph(doc, "Fig. 11 gives the dimensions of the antenna board and the patch board, taken from Table I of our paper 2 draft.")
+    image(doc, ROOT / "report/figures/mimo_geometry_dims.png", 5.6)
+    exhibit(doc, ROOT / "report/figures/metasurface_dims.png", 5.6, 11,
+            "Dimensions of (top) the two-port antenna and (bottom) the rectangular-patch metasurface.")
 
     heading(doc, "Matching at the Two Ports", level=2, page_break=True)
     paragraph(doc, "We applied the −10 dB criterion to both ports together. Without the sheet, "
               "the matched band started at 1.80 GHz and continued to the end of the simulation "
-              "at 15 GHz. Fig. 11 shows that the patch array extends the low end to 1.74 GHz, "
+              "at 15 GHz. Fig. 12 shows that the patch array extends the low end to 1.74 GHz, "
               "with a small break from 5.47 to 5.76 GHz.")
-    exhibit(doc, media / "image12.png", 5.9, 11,
+    exhibit(doc, media / "image12.png", 5.9, 12,
             "Reflection at port 1 (top) and port 2 (bottom) in the two configurations.")
     paragraph(doc, "Within the break, the curves reach −9.7 dB at port 1 and −9.5 dB at port 2. "
               "15 GHz is the end of the sweep, so the upper matching edge remains open.")
 
     heading(doc, "Isolation and Correlation", level=2, page_break=True)
-    paragraph(doc, "The coupling curves cross over in Fig. 12. The patch board increases the "
+    paragraph(doc, "The coupling curves cross over in Fig. 13. The patch board increases the "
               "strongest coupling near the lower band edge. Above 4.5 GHz the isolation stays at or above 16.3 dB "
               "with the patch board and 13.3 dB with the board removed. The improvement does not extend to the "
               "minimum isolation between 3.1 and 4.5 GHz.")
-    exhibit(doc, media / "image13.png", 5.1, 12, "Transmission from port 1 to port 2 with the patch board on and off.")
+    exhibit(doc, media / "image13.png", 5.1, 13, "Transmission from port 1 to port 2 with the patch board on and off.")
     paragraph(doc, "We estimated the envelope correlation coefficient (ECC) from complex "
-              "S-parameters [10]. Both curves in Fig. 13 peak near the lower edge. We used this estimate as a first check of diversity [11].")
-    exhibit(doc, ROOT / "report/figures/ecc_continuous.png", 5.1, 13, "ECC estimated from the simulated S-parameters, from the lower band edge to 15 GHz.")
+              "S-parameters [10]. Both curves in Fig. 14 peak near the lower edge. We used this estimate as a first check of diversity [11].")
+    exhibit(doc, ROOT / "report/figures/ecc_continuous.png", 5.1, 14, "ECC estimated from the simulated S-parameters, from the lower band edge to 15 GHz.")
 
     heading(doc, "Radiation", level=2)
     paragraph(doc, "At 8 GHz in the φ = 90° cut, the strongest lobe of port 1 grew from 2.77 to "
               "4.19 dBi and narrowed from 57.0° to 42.5°. It moved from 52° to 39°. Along θ = 0°, the patched port gave about −5.6 dBi "
               "compared with −2.59 dBi for the bare board. The board-plane maximum at "
-              "8 GHz fell from 5.3 to 3.2 dBi [13].")
+              "8 GHz fell from 5.3 to 3.2 dBi.")
 
 
 def body(doc: DocxDocument, media: Path) -> None:
@@ -305,18 +309,18 @@ def body(doc: DocxDocument, media: Path) -> None:
     heading(doc, "Problem Statement and Objectives", level=2)
     paragraph(doc, "Table 1 tracks the objectives from mid-semester, including the UWB target of 3.1–10.6 GHz [1].")
     seq_caption(doc, "Table", 1, "Objectives and what we achieved.", above=True)
-    table(doc, ["Mid-semester objective", "What we achieved", "Status"], [
+    table(doc, ["Mid-semester objective", "What we achieved"], [
         ["Tune a CPW decagon for S₁₁ below −10 dB from 2.1 to 15 GHz.",
-         "2.16–15.73 GHz at −10 dB (151.7% fractional bandwidth). The lower edge is 0.06 GHz above target.", "Partly"],
+         "2.16–15.73 GHz at −10 dB (151.7% fractional bandwidth). The lower edge is 0.06 GHz above target."],
         ["Model an SRR unit cell and establish in-phase AMC reflection near resonance.",
-         "Modelled the double-ring cells in a 6 × 5 array. The reflection phase needs a separate check.", "Partly"],
+         "Modelled the double-ring cells in a 6 × 5 array. The reflection phase needs a separate check."],
         ["Fit the 6 × 5 reflector across a thin 3.9 mm gap and raise forward gain while keeping the match.",
-         "Used a 2 mm gap. Cut directivity peaks rose from about 3.7 to 8.8 dBi. Loaded matching had breaks.", "Partly"],
-        ["Build a four-port orthogonal MIMO layout with high isolation and low ECC.",
-         "Simulated a parallel two-port board. Minimum isolation above 4.5 GHz reached 16.3 dB. Peak estimated ECC was 0.040.", "Partly"],
+         "Used a 2 mm gap. Cut directivity peaks rose from about 3.7 to 8.8 dBi. Loaded matching had breaks."],
+        ["Build a MIMO antenna with high isolation and low ECC.",
+         "Simulated a parallel two-port board. Minimum isolation above 4.5 GHz reached 16.3 dB. Peak estimated ECC was 0.040."],
         ["Fabricate FR-4 prototypes and verify matching, isolation and radiation.",
-         "Completed CST comparisons for one-port and two-port designs. Prototype measurements are pending.", "Next step"],
-    ], [2.0, 3.17, .73], size=10.5)
+         "Completed CST comparisons for one-port and two-port designs. Prototype measurements are pending."],
+    ], [2.4, 3.5], size=10.5)
 
     chapter(doc, 1, False)
     paragraph(doc, "Ray [3] links the lower matched frequency to the radiator dimensions and feed "
@@ -352,8 +356,8 @@ def body(doc: DocxDocument, media: Path) -> None:
 
     mimo(doc, media)
     chapter(doc, 8)
-    paragraph(doc, "Paper 1 was accepted [12]. It pairs an octagonal tri-band radiator with a square-patch "
-              "array arranged 4 × 4. Paper 2 is our draft on the parallel decagonal pair [13].")
+    paragraph(doc, "Paper 1 was accepted. It pairs an octagonal tri-band radiator with a square-patch "
+              "array arranged 4 × 4. Paper 2 is our draft on the parallel decagonal pair.")
     chapter(doc, 9, False)
     seq_caption(doc, "Table", 3, "Main simulated results and publication status.", above=True)
     table(doc, ["Quantity", "Result"], [
@@ -386,9 +390,7 @@ def bibliography(doc: DocxDocument) -> None:
         match = re.fullmatch(r"\[(\d+)\]\s*(.+)", p.text.strip())
         if match:
             entries[int(match[1])] = match[2]
-    ordered = [entries[key] for key in (2, 1, 4, 5, 6, 10, 11, 12, 20, 21, 24, 19)]
-    ordered.append("C. Boro, N. Baishya, A. Dam, Sanjana, S. Bhattacharya, and U. Chakraborty, "
-                   "“" + paper.paragraphs[0].text.strip() + ",” manuscript in preparation.")
+    ordered = [entries[key] for key in (2, 1, 4, 5, 6, 10, 11, 12, 20, 21, 24)]
     chapter(doc, 12)
     for n, entry in enumerate(ordered, 1):
         p = para(doc, f"[{n}]\t{entry}", size=10.5, space_after=5)
