@@ -36,7 +36,6 @@ def extract_paper() -> None:
         "img/patches": 11,  # Fig. 2(b)
         "plots/mimo_reflection": 12,  # Fig. 3
         "plots/mimo_coupling": 13,  # Fig. 4
-        "plots/mimo_correlation": 14,  # Fig. 5
         "plots/mimo_polar_without": 15,  # Fig. 6(a)
         "plots/mimo_polar_with": 17,  # Fig. 7(a)
     }
@@ -50,3 +49,4 @@ if __name__ == "__main__":
         (ASSETS / folder).mkdir(parents=True, exist_ok=True)
     extract_midsem()
     extract_paper()
+    copyfile(ROOT / "report/figures/ecc_continuous.png", ASSETS / "plots/mimo_correlation.png")

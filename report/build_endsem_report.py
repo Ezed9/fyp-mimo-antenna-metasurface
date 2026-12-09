@@ -286,7 +286,7 @@ def mimo(doc: DocxDocument, media: Path) -> None:
     exhibit(doc, media / "image13.png", 5.1, 12, "Transmission from port 1 to port 2 with the patch board on and off.")
     paragraph(doc, "We estimated the envelope correlation coefficient (ECC) from complex "
               "S-parameters [10]. Both curves in Fig. 13 peak near the lower edge. We used this estimate as a first check of diversity [11].")
-    exhibit(doc, media / "image14.png", 5.1, 13, "S-parameter estimate of ECC over the matched frequencies.")
+    exhibit(doc, ROOT / "report/figures/ecc_continuous.png", 5.1, 13, "ECC estimated from the simulated S-parameters, from the lower band edge to 15 GHz.")
 
     heading(doc, "Radiation", level=2)
     paragraph(doc, "At 8 GHz in the φ = 90° cut, the strongest lobe of port 1 grew from 2.77 to "
