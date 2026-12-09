@@ -130,7 +130,8 @@ def design_flow() -> None:
         "8. Two-port MIMO\n(R = 13 mm)", "9. Rectangular-patch\nmetasurface, 3.4 mm gap",
         "10. S-parameters, ECC,\npatterns and gain", "11. Fabrication and\nmeasurement",
     ]
-    done = [True] * 10 + [False]
+    state = ["done"] * 7 + ["wip"] * 3 + ["todo"]  # 8-10 are still being refined
+    fill = {"done": "#1f4e79", "wip": "#d6e4f0", "todo": "white"}
     fig, ax = plt.subplots(figsize=(12, 5.4))
     ax.set_xlim(0, 12)
     ax.set_ylim(0, 6.6)
@@ -142,12 +143,15 @@ def design_flow() -> None:
         x = 0.35 + col * 2.95 if row % 2 == 0 else 0.35 + (3 - col) * 2.95
         y = 5.0 - row * 2.05
         pos.append((x, y))
-    for k, ((x, y), text, d) in enumerate(zip(pos, steps, done)):
+    for k, ((x, y), text, s) in enumerate(zip(pos, steps, state)):
         box = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.12",
-                             fc="#1f4e79" if d else "white", ec="#1f4e79", lw=1.6, ls="-" if d else "--")
+                             fc=fill[s], ec="#1f4e79", lw=1.6, ls="--" if s == "todo" else "-")
         ax.add_patch(box)
         ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=12.5,
-                color="white" if d else "#1f4e79")
+                color="white" if s == "done" else "#1f4e79")
+        if s == "wip":
+            ax.text(x + w - 0.08, y + h - 0.1, "in progress", ha="right", va="top", fontsize=9, style="italic",
+                    color="#1f4e79")
         if k:
             (x0, y0), (x1, y1) = pos[k - 1], (x, y)
             if abs(y0 - y1) < 1e-6:
@@ -155,7 +159,7 @@ def design_flow() -> None:
             else:
                 a, b = (x0 + w / 2, y0), (x1 + w / 2, y1 + h)
             ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=16, color="#333333", lw=1.4))
-    ax.text(6.0, 0.55, "Filled: done in simulation.    Dashed: not done yet.", ha="center", fontsize=12.5,
+    ax.text(6.0, 0.55, "Dark: done.    Light: in progress (refining the design).    Dashed: not started.", ha="center", fontsize=12.5,
             color="#333333")
     fig.tight_layout()
     fig.savefig(FIGS / "endsem_design_flow.png")

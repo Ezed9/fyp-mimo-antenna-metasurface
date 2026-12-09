@@ -161,7 +161,7 @@ def front_matter(doc: DocxDocument, logo: Path) -> None:
               "was 2.16–15.73 GHz, and S₁₁ reached −32.65 dB. With a 2 mm air gap, "
               "the copper-backed split rings raised the peak directivity in the φ = 0° cut from about "
               "3.7 to 8.8 dBi over the shared 2–6 GHz window.")
-    paragraph(doc, "For our parallel two-port design, the rectangular patch board put 57% of the "
+    paragraph(doc, "Our two-port MIMO design is still in progress. In its current CST model, the rectangular patch board put 57% of the "
               "common match above or at 20 dB isolation, up from 4%. Above 4.5 GHz, the weakest isolation "
               "reached 16.3 dB versus 13.3 dB without the board. With patches, both ports matched over "
               "1.74–5.47 GHz and again from 5.76 GHz to the 15 GHz sweep endpoint. Both configurations "
@@ -184,10 +184,13 @@ def front_matter(doc: DocxDocument, logo: Path) -> None:
 def single_antenna(doc: DocxDocument, media: Path) -> None:
     chapter(doc, 2)
     heading(doc, "1. Overall Workflow and Methodology", level=2)
-    paragraph(doc, "We built the bare monopole, tuned the ground edge, and then varied the patch radius. "
-              "We added the split rings after selecting the best bare geometry. Fig. 1 shows the original "
-              "workflow, including the four-port plan we carried into the second semester.")
-    exhibit(doc, media / "mid-001.png", 5.9, 1, "Workflow from the submitted mid-semester report.")
+    paragraph(doc, "Fig. 1 lists the steps in the order we took them. Steps 1 to 7 are complete: the bare "
+              "monopole, the two sweeps, the split-ring metasurface and the air-gap check. Steps 8 to 10, the "
+              "two-port MIMO antenna with the rectangular-patch metasurface, are still in progress. We have a "
+              "working CST model and first results for them, and we are now refining the design. Step 11, "
+              "fabrication and measurement, will follow once that design is fixed.")
+    exhibit(doc, ROOT / "report/figures/endsem_design_flow.png", 5.9, 1,
+            "Project design flow. Dark boxes are done, light boxes are in progress, the dashed box is not started.")
     heading(doc, "2. CST Microwave Studio Simulation Setup", level=2)
     paragraph(doc, "In CST Studio Suite 2019 we swept 0–18 GHz in the frequency domain and let the "
               "tetrahedral mesh adapt. A waveguide port drove the nominal 50 Ω coplanar waveguide (CPW). "
@@ -258,7 +261,8 @@ def mimo(doc: DocxDocument, media: Path) -> None:
     chapter(doc, 7)
     heading(doc, "Two-Port Design", level=2)
     paragraph(doc, "We moved to two parallel CPW-fed decagons with a circumradius of 13 mm on a "
-              "100 × 50 mm FR-4 board. The feeds are about 50 mm apart. They enter from the "
+              "100 × 50 mm FR-4 board. This part of the work is still in progress, so the results in this "
+              "chapter come from our current CST model and may change as we refine it. The feeds are about 50 mm apart. They enter from the "
               "same edge and the ground between them is shared. Fig. 10 shows the assembled model.")
     exhibit(doc, media / "image9.png", 5.7, 10,
             "Two-port CST model viewed from the rectangular-patch side.")
@@ -375,11 +379,12 @@ def body(doc: DocxDocument, media: Path) -> None:
     paragraph(doc, "We achieved 151.7% fractional bandwidth with the bare monopole and reached "
               "about 8.8 dBi peak cut directivity with the split rings. The two-port patch board "
               "raised the minimum isolation above 4.5 GHz to 16.3 dB. Our strongest isolation "
-              "result was the increase from 4% to 57% of jointly matched frequencies at or above 20 dB.")
+              "result was the increase from 4% to 57% of jointly matched frequencies at or above 20 dB. "
+              "The two-port work is still in progress, and these are results from our current model.")
     chapter(doc, 11, False)
-    paragraph(doc, "Next we would reduce the low-band coupling (peak S₂₁ moved from −7.7 to −6.7 dB) "
-              "and close the loaded match gaps. We would test a blank FR-4 control and a same-gap metal "
-              "plate for the split rings. Finally we would build prototypes and check efficiency, realised "
+    paragraph(doc, "We are continuing the two-port MIMO work (steps 8 to 10 in Fig. 1). Next we will reduce the low-band coupling (peak S₂₁ moved from −7.7 to −6.7 dB) "
+              "and close the loaded match gaps. We will also test a blank FR-4 control and a same-gap metal "
+              "plate for the split rings. After that we will build prototypes and check efficiency, realised "
               "gain, and far-field ECC, since FR-4 loss can bias the S-parameter estimate.")
 
 

@@ -85,6 +85,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     visibility: visible; opacity: 1; break-after: page; transition: none; }
   .slide:last-child { break-after: auto; }
 }
+  .wip { font-style: normal; margin-left: 14px; padding: 3px 10px; border: 1.5px solid currentColor; border-radius: 999px; font-size: .85em; letter-spacing: .08em; }
 </style>
 </head>
 <body>
@@ -190,7 +191,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     </section>
 
     <section class="slide">
-      <header><span>TWO-PORT MIMO / LAYOUT</span><span>08</span></header>
+      <header><span>TWO-PORT MIMO / LAYOUT <em class="wip">IN PROGRESS</em></span><span>08</span></header>
       <h2>Two feeds, one shared ground</h2>
       <div class="pair"><figure><img src="assets/img/ports.png" alt="Antenna copper showing two parallel feeds"><figcaption>100 × 50 mm antenna board</figcaption></figure><figure><img src="assets/img/patches.png" alt="Rectangular copper patches on the separate substrate"><figcaption>11 × 10 rectangular patches</figcaption></figure></div><p class="foot">Air gap <strong>h = 3.4 mm</strong> · R = 13 mm per radiator · Copper patches face away from antenna</p>
       <div class="ruler" data-band=""></div>
@@ -202,7 +203,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     </section>
 
     <section class="slide long-title">
-      <header><span>TWO-PORT MIMO / S₁₁ AND S₂₂</span><span>09</span></header>
+      <header><span>TWO-PORT MIMO / S₁₁ AND S₂₂ <em class="wip">IN PROGRESS</em></span><span>09</span></header>
       <h2>Both ports start matching at 1.74 GHz</h2>
       <div class="result"><figure><img src="assets/plots/mimo_reflection.png" alt="Paper 2 reflection plots for both ports, with and without the metasurface"></figure>
         <div class="callout"><strong>1.80 → 1.74 GHz</strong><p>Lower matched edge, bare → with patches.</p><p class="detail">Loaded match: 1.74–5.47 and 5.76–15 GHz. The sweep ends at 15 GHz.</p></div>
@@ -214,7 +215,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     </section>
 
     <section class="slide long-title">
-      <header><span>TWO-PORT MIMO / S₂₁</span><span>10</span></header>
+      <header><span>TWO-PORT MIMO / S₂₁ <em class="wip">IN PROGRESS</em></span><span>10</span></header>
       <h2>Minimum isolation up 3 dB above 4.5 GHz</h2>
       <div class="result"><figure><img src="assets/plots/mimo_coupling.png" alt="Paper 2 plot of S21 with and without the metasurface"></figure>
         <div class="callout"><strong>4% → 57%</strong><p>Share of jointly matched frequencies with at least 20 dB isolation.</p><p class="detail">Above 4.5 GHz: 13.3 → 16.3 dB minimum isolation.</p></div>
@@ -226,7 +227,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     </section>
 
     <section class="slide long-title">
-      <header><span>TWO-PORT MIMO / ECC</span><span>11</span></header>
+      <header><span>TWO-PORT MIMO / ECC <em class="wip">IN PROGRESS</em></span><span>11</span></header>
       <h2>ECC below 0.01 at 98% of matched points</h2>
       <div class="result"><figure><img src="assets/plots/mimo_correlation.png" alt="Paper 2 plot of S-parameter ECC with and without patches"></figure>
         <div class="callout"><strong>0.0077 → 0.0065</strong><p>Peak estimated ECC in the 3.1–10.6 GHz region.</p><p class="detail">Across the full matched ranges: 0.037 bare and 0.040 with patches.</p></div>
@@ -238,7 +239,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     </section>
 
     <section class="slide">
-      <header><span>TWO-PORT MIMO / DIRECTIVITY</span><span>12</span></header>
+      <header><span>TWO-PORT MIMO / DIRECTIVITY <em class="wip">IN PROGRESS</em></span><span>12</span></header>
       <h2>Port 1 directivity: 2.77 → 4.19 dBi</h2>
       <div class="result"><div class="pair"><figure><img src="assets/plots/mimo_polar_without.png" alt="Paper 2 port 1 radiation pattern without patches"><figcaption>Without patches</figcaption></figure><figure><img src="assets/plots/mimo_polar_with.png" alt="Paper 2 port 1 radiation pattern with patches"><figcaption>With patches</figcaption></figure></div>
         <div class="callout"><strong>57.0° → 42.5°</strong><p>Half-power beamwidth of the strongest lobe, bare → with patches.</p><p class="detail">Same 8 GHz, φ = 90° cut. The original radial scales differ.</p></div>
@@ -319,6 +320,7 @@ figcaption { font: 29px var(--mono); text-align: center; padding-top: 19px; }
     <section class="slide">
       <header><span>CONCLUSION / FUTURE WORK</span><span>17</span></header>
       <h2>Next steps</h2>
+      <p class="slide-note" style="margin:6px 0 28px">Steps 8 to 10, the two-port MIMO antenna with the patch metasurface, are still in progress. We are refining the design.</p>
       <div class="tiles">
         <div class="tile"><strong>Decouple the low band</strong><p>Reduce the −6.7 dB peak S₂₁. Revisit isolation through 4.5 GHz.</p></div>
         <div class="tile"><strong>Close matching gaps</strong><p>Retune the ring stack and close the 5.47–5.76 GHz break with patches.</p></div>
